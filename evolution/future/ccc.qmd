@@ -78,8 +78,9 @@ a_dS = -1 / (H * eta)
 a_rad = Cc * eta
 print("де Ситтер: (a'/a²)² =", sp.simplify((sp.diff(a_dS, eta) / a_dS**2)**2), " (= H², постоянная)")
 print("излучение: (a'/a²)² · a⁴ =", sp.simplify((sp.diff(a_rad, eta) / a_rad**2)**2 * a_rad**4), " (ρ ∝ a⁻⁴)")
-print("произведение конформных множителей Ω_до·Ω_после = (1/a_dS)·(1/a_rad) =",
-      sp.simplify(1 / a_dS / a_rad), " — «обратная» гипотеза Пенроуза: Ω̂ = −1/Ω с точностью до постоянной")
+# g = Ω²·(dη² − dx²): конформный множитель равен масштабному фактору, Ω = a_dS (до), Ω̂ = a_rad (после)
+print("произведение конформных множителей Ω·Ω̂ = a_dS·a_rad =",
+      sp.simplify(a_dS * a_rad), " — «обратная» гипотеза Пенроуза: Ω̂ ∝ −1/Ω")
 ```
 
 Наша Вселенная прошла уже 74 % своего конформного времени
@@ -364,7 +365,7 @@ def near(x, text_value, digits):
 
 assert near(eta_star * 1e3, 281, 0) and near(eta_0, 14.17, 2) and near(eta_rest, 5.08, 2)
 assert near(eta_inf, 19.25, 2) and near(eta_0 / eta_inf, 0.736, 3)
-assert sp.simplify(1 / a_dS / a_rad + H / Cc) == 0
+assert sp.simplify(a_dS * a_rad + Cc / H) == 0
 assert near(math.log10(hawking_time(1e6 * const.M_sun)), 85, 0)
 assert near(math.log10(hawking_time(1e6 * const.M_sun) / t_H), 75, 0)
 assert near(t_H / 1e9, 17.4, 1)
