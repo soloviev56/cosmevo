@@ -85,7 +85,8 @@ $$
 **Массивное поле.** При массе $m < 3H/2$ в уравнении появляется
 $a^2m^2$, и решение — функция Ганкеля:
 $v_k = \frac{\sqrt{\pi}}{2}e^{i\pi(\nu + 1/2)/2}\sqrt{-\eta}\,H^{(1)}_\nu(-k\eta)$,
-$\nu = \sqrt{9/4 - m^2/H^2}$. Вне горизонта $|v_k| \propto (-k\eta)^{1/2 - \nu}$, откуда
+$\nu = \sqrt{9/4 - m^2/H^2}$. Вне горизонта $H^{(1)}_\nu(x) \propto x^{-\nu}$ и
+$|v_k| \propto k^{-1/2}(-k\eta)^{1/2 - \nu}$, откуда $|\delta\phi_k|^2 \propto k^{-2\nu}$ и
 $\mathcal P_{\delta\phi} \propto k^{3 - 2\nu}$, т. е. наклон $n - 1 = 3 - 2\nu \approx 2m^2/(3H^2)$:
 
 ```{python}
@@ -359,10 +360,24 @@ fig.tight_layout()
 решение $v \propto a$ доминирует, а сопряжённый импульс почти
 полностью определяется полем. В терминах коэффициентов Боголюбова
 относительно мгновенного вакуума число «рождённых» квантов
-$|\beta_k|^2 = 1/(4k^2\eta^2) = (aH/k)^2/4$. Для моды, вышедшей за 55 e-фолдов
-до конца инфляции:
+$|\beta_k|^2 = 1/(4k^2\eta^2) = (aH/k)^2/4$, т. е. $\operatorname{sh} r_k = 1/(2k|\eta|)$
+для параметра сжатия $r_k$. Мгновенный вакуум здесь определён по паре
+$(v, \pi)$ с физическим импульсом поля $\pi = v' - (a'/a)v = a^2\delta\phi'$;
+по паре $(v, v')$ (лагранжиан, отличающийся полной производной) вышло бы
+$1/(4k^4\eta^4)$. Число квантов вне горизонта зависит от выбора
+канонических переменных, но при любом выборе $|\beta_k|^2 \gg 1$. Для моды, вышедшей за
+55 e-фолдов до конца инфляции:
 
 ```{python}
+# β по паре (v, π = v' − (a'/a)v): π + ikv = 2ik·β·u*, u = e^{−ikη}/√(2k)
+eta_m = sp.symbols("eta", negative=True)
+v_m = v_BD.subs({k: kp, eta: eta_m})
+u_m = sp.exp(-sp.I * kp * eta_m) / sp.sqrt(2 * kp)
+pi_m = sp.diff(v_m, eta_m) + v_m / eta_m                    # a'/a = −1/η
+beta_m = sp.simplify((pi_m + sp.I * kp * v_m) / (2 * sp.I * kp * sp.conjugate(u_m)))
+alpha_m = sp.simplify((sp.I * kp * v_m - pi_m) / (2 * sp.I * kp * u_m))
+print("|β|² =", sp.simplify(beta_m * sp.conjugate(beta_m)),
+      ";  |α|² − |β|² =", sp.simplify(alpha_m * sp.conjugate(alpha_m) - beta_m * sp.conjugate(beta_m)))
 beta2 = sp.Rational(1, 4) * sp.exp(2 * 55)
 print(f"|β|² к концу инфляции = e^110/4 = {float(beta2):.1e}")
 ```
@@ -531,6 +546,8 @@ assert near(Q["P_t"] / Q["P_s"], 0.14, 2) and near(Q["P_t"] / Q["P_s"] / 0.036, 
 assert near(math.log10(S["V0"]**0.25 * M_PR_GEV), 16, 0)
 assert near(math.log10(S["H"] * math.sqrt(S["V0"]) * M_PR_GEV), 13, 0)
 assert near(math.log10(float(beta2)), 47, 0)
+assert sp.simplify(beta_m * sp.conjugate(beta_m) - 1 / (4 * kp**2 * eta_m**2)) == 0
+assert sp.simplify(alpha_m * sp.conjugate(alpha_m) - beta_m * sp.conjugate(beta_m) - 1) == 0
 # упражнения
 nu2 = math.sqrt(2.25 - 0.09)
 assert near(nu2, 1.470, 3) and near(3 - 2 * nu2, 0.061, 3) and near(2 * 0.09 / 3, 0.060, 3)
