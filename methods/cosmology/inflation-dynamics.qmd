@@ -152,9 +152,16 @@ $\dd N/\dd\phi = -V/(\Mpr^2V')$ — поле скатывается к мень�
 $$
 V = \frac34m^2\Mpr^2\left(1 - e^{-\sqrt{2/3}\,\phi/\Mpr}\right)^2.
 $$
-При $\phi \gg \Mpr$ потенциал выходит на плато, и
-$N \approx \frac34e^{\sqrt{2/3}\,\phi/\Mpr}$ — для 60 e-фолдов
-хватает $\phi \approx 5{,}5\,\Mpr$.
+При $\phi \gg \Mpr$ потенциал выходит на плато. Интеграл для $N$
+берётся точно ($V/V' = \Mpr(e^{\sqrt{2/3}\,\phi/\Mpr} - 1)/(2\sqrt{2/3})$):
+$$
+N(\phi) = \frac34\left(e^{\sqrt{2/3}\,\phi/\Mpr} - e^{\sqrt{2/3}\,\phi_{\rm end}/\Mpr}\right)
+- \frac{\sqrt6}{4}\,\frac{\phi - \phi_{\rm end}}{\Mpr},
+\qquad \phi_{\rm end} \approx 0{,}94\,\Mpr,
+$$
+и в главном порядке $N \approx \frac34e^{\sqrt{2/3}\,\phi/\Mpr}$. Для
+60 e-фолдов главный порядок даёт $\phi \approx 5{,}37\,\Mpr$, полная
+формула — $\phi \approx 5{,}45\,\Mpr$.
 
 ## Численное решение и аттрактор
 
@@ -356,7 +363,7 @@ fig.tight_layout()
   $N \approx \Mpr^{-2}\int V/V'\,\dd\phi$; это аттрактор, начальная
   скорость теряется за доли e-фолда.
 - $m^2\phi^2$: 60 e-фолдов от $\phi \approx 15{,}6\,\Mpr$;
-  Старобинский: от $\phi \approx 5{,}5\,\Mpr$; точный счёт даёт на
+  Старобинский: от $\phi \approx 5{,}45\,\Mpr$; точный счёт даёт на
   1–1,5 e-фолда больше.
 - После ускорения поле колеблется, $\langle w\rangle = (n-2)/(n+2)$.
 
@@ -364,9 +371,10 @@ fig.tight_layout()
 
 1. Найдите $\phi_{\rm end}$ и $\phi$ за 60 e-фолдов до конца для
    $V = \lambda\phi^4/4$ в приближении медленного скатывания.
-2. Выведите $\ddot\phi$ на аттракторе для $m^2\phi^2$ и покажите, что
-   $|\ddot\phi/(3H\dot\phi)| \approx \varepsilon_V/3$. Чему это равно за
-   60 e-фолдов до конца?
+2. Выведите $\ddot\phi$ на аттракторе и покажите, что в первом порядке
+   по параметрам медленного скатывания
+   $\ddot\phi/(3H\dot\phi) \approx (\varepsilon_V - \eta_V)/3$. Чему
+   это отношение равно для $m^2\phi^2$ за 60 e-фолдов до конца?
 3. Для потенциала Старобинского найдите $\varepsilon_V$ и $\eta_V$ при
    $N = 60$. Какой из параметров больше и во сколько раз?
 4. Докажите $\langle w\rangle = (n-2)/(n+2)$ из уравнения поля,
@@ -432,7 +440,11 @@ assert sp.simplify(-T_mixed[1, 1] - (sp.diff(phi, t)**2 / 2 - V(phi))) == 0
 assert sp.simplify(kg - (sp.diff(phi, t, 2) + 3 * sp.diff(a, t) / a * sp.diff(phi, t) + sp.Derivative(V(phi), phi))) == 0
 assert sp.simplify(dH + dph**2 / (2 * M**2)) == 0
 assert sp.simplify(eps_sr - eps_V) == 0
-assert near(phi60["m²φ²"], 15.6, 1) and near(phi60["Старобинский"], 5.5, 1)
+assert near(phi60["m²φ²"], 15.6, 1) and near(phi60["Старобинский"], 5.45, 2)
+_s, _fe = SQ, slow_roll_N("Старобинский", 1)[1]
+_Nclosed = lambda f: 0.75 * (math.exp(_s * f) - math.exp(_s * _fe)) - math.sqrt(6) / 4 * (f - _fe)
+assert abs(_Nclosed(phi60["Старобинский"]) - 60) < 1e-6 and near(_fe, 0.94, 2)
+assert near(math.sqrt(1.5) * math.log(80), 5.37, 2)
 N_exact = {m: evolve(m, phi60[m]).y_events[0][0][2] for m in ("m²φ²", "Старобинский")}
 assert all(1.0 < N_exact[m] - 60 < 1.6 for m in N_exact)
 assert all(0.015 < (N_exact[m] - 60) / 60 < 0.03 for m in N_exact)
