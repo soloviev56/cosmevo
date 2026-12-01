@@ -307,14 +307,16 @@ $T \approx 200$ К и $n \approx 10^4$ см⁻³: ниже температур�
 ЛТР-порога перестаёт ускорять охлаждение [У]{.status} (как результат
 моделирования). Джинсовская масса в этой точке и характерный темп
 аккреции на протозвезду $\dot M \approx c_s^3/G$ ($c_s = \sqrt{kT/\mu m_p}$)
-сравниваются с современным молекулярным облаком (10 К, $\mu = 2{,}33$):
+сравниваются с современным молекулярным облаком (10 К, $\mu = 2{,}33$);
+$M_J = \frac\pi6\rho\lambda_J^3$, $\lambda_J = c_s\sqrt{\pi/G\rho}$, как в теме
+«Линейная теория возмущений»:
 
 ```{python}
 def jeans_mass_and_accretion(T, n, mu):
-    """M_J = (π/6) c_s³ G^{-3/2} ρ^{-1/2} (M☉) и c_s³/G (M☉/год)."""
+    """M_J = (π/6) ρ λ_J³ = (π^{5/2}/6) c_s³ G^{-3/2} ρ^{-1/2} (M☉) и c_s³/G (M☉/год)."""
     cs = math.sqrt(K_B * T / (mu * M_P))
     rho = mu * M_P * n
-    return math.pi / 6 * cs**3 / (G_CGS**1.5 * rho**0.5) / M_SUN, cs**3 / G_CGS / M_SUN * YR
+    return math.pi**2.5 / 6 * cs**3 / (G_CGS**1.5 * rho**0.5) / M_SUN, cs**3 / G_CGS / M_SUN * YR
 
 MJ_III, Mdot_III = jeans_mass_and_accretion(200, 1e4, 1.22)
 MJ_I, Mdot_I = jeans_mass_and_accretion(10, 1e4, 2.33)
@@ -323,7 +325,8 @@ print(f"первичный газ, 200 К, 10⁴ см⁻³: M_J = {MJ_III:.0f} M
 print(f"молекулярное облако, 10 К:     M_J = {MJ_I:.1f} M☉, Ṁ = {Mdot_I:.1e} M☉/год; отношение темпов {Mdot_III / Mdot_I:.0f}")
 ```
 
-Сгусток в $\sim 10^2$–$10^3\,M_\odot$ и темп аккреции в двести с лишним
+Сгусток около $10^3\,M_\odot$ (против нескольких $M_\odot$ в
+современном облаке) и темп аккреции в двести с лишним
 раз выше современного — отсюда ранняя гипотеза, что первые звёзды были
 очень массивными, $\sim 100$–$1000\,M_\odot$. Сегодня картина
 сложнее [Г]{.status}: ультрафиолет растущей протозвезды ионизует и
@@ -630,7 +633,7 @@ JWST пока надёжно не обнаружил [У]{.status}.
   фотоотрывом. В гало нужна доля $x_{\rm H_2} \sim 10^{-4}$; остывать
   могут гало $\gtrsim 10^5$–$10^6\,M_\odot$ с $T_{\rm vir} \sim 10^3$ К.
 - Первые звёзды: газ задерживается при 200 К и $10^4$ см⁻³,
-  $M_J \sim 10^2$–$10^3\,M_\odot$, темп аккреции $\sim 4\cdot10^{-4}\,M_\odot$/год;
+  $M_J \approx 10^3\,M_\odot$, темп аккреции $\sim 4\cdot10^{-4}\,M_\odot$/год;
   обратная связь ограничивает массы десятками $M_\odot$ [Г]{.status}.
 - Горячая звезда отдаёт $\sim 2\cdot10^5$ ионизующих фотонов на
   сгоревший нуклон; модель $\dd Q/\dd t = \zeta\dot f_{\rm coll} - Q/\bar t_{\rm rec}$ с
@@ -796,7 +799,7 @@ assert 55 < z_first["ps"] < z_first["st"] < 75
 assert 25 < Planck18.age(z_first["st"]).to(u.Myr).value < Planck18.age(z_first["ps"]).to(u.Myr).value < 45
 assert 9 <= st.DELTA_C / st.sigma_M(M_first, z_first["st"]) and st.DELTA_C / st.sigma_M(M_first, z_first["ps"]) <= 10.5
 # масса первых звёзд
-assert 100 < MJ_III < 1000 and near(Mdot_III * 1e4, 3.7, 1) and near(Mdot_III / Mdot_I, 200, -2)
+assert near(MJ_III / 1e3, 0.94, 2) and 2 < MJ_I < 5 and near(Mdot_III * 1e4, 3.7, 1) and near(Mdot_III / Mdot_I, 200, -2)
 assert near(100 / Mdot_III / 1e3, 270, -1)
 # фотоны
 frac5, E5 = ionizing_fraction(1e5)
