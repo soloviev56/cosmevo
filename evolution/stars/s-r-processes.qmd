@@ -477,9 +477,12 @@ r-процесс: s-путь обрывается на висмуте — зах
 3. $S_n^* = 2{,}4$ МэВ; при увеличении $n_n$ в 100 раз $S_n^*$ падает на
    $kT\ln 100 = 0{,}40$ МэВ (путь уходит дальше от стабильности).
 4. $\dot q \propto \int \tau^{\beta}\,\tau^{-1}e^{-t/\tau}\,\dd\ln\tau$; замена $x = t/\tau$
-   даёт $t^{\beta - 1}\int x^{-\beta}e^{-x}\,\dd x/x$, т. е. $t^{\beta - 1}$ при
-   $\beta < 0$, где интеграл сходится; $t^{-1{,}3}$ при $\beta = -0{,}3$ —
-   короткоживущих изотопов относительно больше.
+   ($\dd\ln\tau = -\dd x/x$, $\tau^{\beta-1} = t^{\beta-1}x^{1-\beta}$) даёт
+   $t^{\beta - 1}\int_0^\infty x^{-\beta}e^{-x}\,\dd x = \Gamma(1 - \beta)\,t^{\beta - 1}$.
+   Интеграл сходится при $\beta < 1$ (иначе нагрев определяют самые
+   долгоживущие ядра, $\tau \sim \tau_{\max}$); при $\beta = 0$ — закон $E/t$
+   из текста. $t^{-1{,}3}$ даёт $\beta = -0{,}3$ — короткоживущих изотопов
+   относительно больше.
 5. $t_{\rm peak} \propto (M/v)^{1/2}$: в $\sqrt{4} = 2$ раза позже.
 :::
 
@@ -573,5 +576,8 @@ assert all(sp.simplify(sp.diff(x_**kk / sp.factorial(kk) * sp.exp(-x_), x_)
 # упражнение 4
 b_ = sp.Symbol("beta", negative=True)
 xx = sp.Symbol("x", positive=True)
-assert sp.simplify(sp.integrate(xx**(-b_ - 1) * sp.exp(-xx), (xx, 0, sp.oo)) - sp.gamma(-b_)) == 0
+tau4 = sp.Symbol("tau", positive=True)
+q4 = sp.integrate(tau4**b_ / tau4 * sp.exp(-t_ / tau4) / tau4, (tau4, 0, sp.oo))      # dlnτ = dτ/τ
+assert sp.simplify(q4 - sp.gamma(1 - b_) * t_**(b_ - 1)) == 0
+assert sp.simplify(q4.subs(b_, sp.Rational(-3, 10)) / t_**sp.Rational(-13, 10)).is_number
 ```
