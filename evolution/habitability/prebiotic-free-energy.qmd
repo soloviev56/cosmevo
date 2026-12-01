@@ -74,7 +74,7 @@ yr = u.yr.to(u.s)
 t_sun = 4.57                                                     # млрд лет, возраст Солнца
 
 def L_gough(t):
-    """Светимость Солнца (в L☉) в возрасте t млрд лет (Гох, 1981)."""
+    """Светимость Солнца (в L☉) в возрасте t млрд лет (Гоу, 1981)."""
     return 1 / (1 + 0.4 * (1 - t / t_sun))
 
 t_early = t_sun - 4.0                                            # 4 млрд лет назад
@@ -230,15 +230,19 @@ fig.tight_layout()
 мембрану (стенку), отнесённая к заряду:
 $$
 \Delta p = \Delta\psi - \frac{2{,}303\,RT}{F}\,\Delta\mathrm{pH},
-\qquad \Delta G_{\rm H^+} = -F\,\Delta p ,
+\qquad \Delta G_{\rm H^+} = F\,\Delta p ,
 $$
-где $\Delta\psi$ — разность электрических потенциалов,
-$\Delta{\rm pH} = {\rm pH}_{\rm in} - {\rm pH}_{\rm out}$ (знаки — как в
-биоэнергетике: внутри щелочнее и отрицательнее).
+где $\Delta\psi = \psi_{\rm in} - \psi_{\rm out}$ — разность электрических потенциалов,
+$\Delta{\rm pH} = {\rm pH}_{\rm in} - {\rm pH}_{\rm out}$, а
+$\Delta G_{\rm H^+}$ — изменение свободной энергии при переносе моля
+протонов снаружи внутрь (знаки — как в биоэнергетике: внутри щелочнее
+и отрицательнее, поэтому $\Delta p < 0$ и вход протонов выгоден; ниже
+приводим модули).
 :::
 
 Вывод: химический потенциал протона $\mu = \mu^0 + RT\ln a_{\rm H^+} +
-F\psi$, и $\ln a = -2{,}303\,{\rm pH}$; разность на двух сторонах —
+F\psi$, и $\ln a = -2{,}303\,{\rm pH}$; разность
+$\mu_{\rm in} - \mu_{\rm out} = F\Delta\psi - 2{,}303\,RT\,\Delta{\rm pH} = F\Delta p$ —
 формула выше. Один шаг pH «стоит» $2{,}303\,RT/F$:
 
 ```{python}
@@ -451,6 +455,11 @@ assert near(growth["²³⁸U"], 1.9, 1) and near(growth["²³²Th"], 1.2, 1) and
 assert near(growth["²³⁵U"], 51, 0)
 assert near(NPP, 0.25, 2) and near(uv[250], 2.5, 1) and near(uv[200], 0.4, 1)
 assert near(nernst_per_pH(298.15) * 1e3, 59.2, 1)
+import sympy as sp                                               # знак: μ_in − μ_out = F·Δp
+_R, _T, _F, _pi, _po, _hi, _ho = sp.symbols("R T F psi_i psi_o pH_i pH_o")
+_mu = lambda psi, pH: _R * _T * (-sp.log(10) * pH) + _F * psi
+_dp = (_pi - _po) - sp.log(10) * _R * _T / _F * (_hi - _ho)
+assert sp.simplify(_mu(_pi, _hi) - _mu(_po, _ho) - _F * _dp) == 0
 assert near(3 * nernst_per_pH(343.15) * 1e3, 200, -1) and near(5 * nernst_per_pH(343.15) * 1e3, 340, -1)
 assert near(3 * nernst_per_pH(343.15) * F_far / 1e3, 20, 0) and near(5 * nernst_per_pH(343.15) * F_far / 1e3, 33, 0)
 assert near(dG_ATP / (0.15 * F_far / 1e3), 3.5, 1) and near(dG_ATP / (0.2 * F_far / 1e3), 2.6, 1)
