@@ -199,8 +199,10 @@ E_G = \frac{Gm^2}{R}\times
 $$
 :::
 
-Для $\lambda \ge 1$ это удвоенная разность собственной энергии сферы
-$\tfrac35Gm^2/R$ и энергии взаимодействия двух сфер $Gm^2/d$. Проверим
+Для $\lambda \ge 1$ (сферы не перекрываются) это удвоенная собственная
+энергия сферы $2\cdot\tfrac35Gm^2/R$ минус энергия взаимодействия двух
+сфер $Gm^2/d$: множитель $\tfrac12$ в определении $E_G$ сокращается с
+двойкой перекрёстного члена. Проверим
 непрерывность ветвей и посчитаем времена:
 
 ```{python}
@@ -209,8 +211,8 @@ eg_inner = 2 * lmb**2 - sp.Rational(3, 2) * lmb**3 + lmb**5 / 5
 eg_outer = sp.Rational(6, 5) - 1 / (2 * lmb)
 assert sp.simplify(eg_inner.subs(lmb, 1) - eg_outer.subs(lmb, 1)) == 0
 assert sp.simplify(sp.diff(eg_inner, lmb).subs(lmb, 1) - sp.diff(eg_outer, lmb).subs(lmb, 1)) == 0
-# λ ≥ 1: 2·(3/5 − 1/(2λ)·... ) — удвоенная разность собственной и взаимной энергии (d = 2Rλ)
-assert sp.simplify(eg_outer - 2 * (sp.Rational(3, 5) - 1 / (2 * 2 * lmb))) == 0
+# λ ≥ 1: удвоенная собственная энергия 2·(3/5) минус взаимная Gm²/d = 1/(2λ) в единицах Gm²/R (d = 2Rλ)
+assert sp.simplify(eg_outer - (2 * sp.Rational(3, 5) - 1 / (2 * lmb))) == 0
 print("малые λ:", sp.series(eg_inner, lmb, 0, 3).removeO())
 
 def E_G(m, R, d):
