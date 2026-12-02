@@ -173,8 +173,9 @@ print(f"начало ускорения (ä = 0):       z = {z_acc:.3f}")
 ```
 
 Ускорение началось раньше, чем тёмная энергия стала преобладать:
-условие $\ddot a = 0$ — это $\rho_m + \rho_r = 2\rho_\Lambda$ (из
-$\rho + 3p = 0$), а не $\rho_m = \rho_\Lambda$.
+условие $\ddot a = 0$ — это $\rho_m + 2\rho_r = 2\rho_\Lambda$ (из
+$\rho + 3p = 0$; излучение с $p_r = \rho_r/3$ входит с весом 2, но при
+$z < 1$ он меньше $10^{-3}$ вклада вещества), а не $\rho_m = \rho_\Lambda$.
 
 **Возраст Вселенной.** Из $\dd t = \dd a/(aH)$
 $$
@@ -381,6 +382,9 @@ assert sp.simplify(acc + sp.Rational(4, 3) * sp.pi * Gn * (rho + 3 * p)) == 0
 assert sp.simplify(rho_dot + 3 * adot / a * (rho + p)) == 0
 # эпохи и возраст
 assert round(z_eq, -2) == 3400 and round(z_acc, 2) == 0.64 and round(z_mL, 2) == 0.30
+# с излучением условие ä = 0: ρ_m + 2ρ_r = 2ρ_Λ — сдвиг z_acc пренебрежим
+z_acc_r = brentq(lambda zz: Om_m * (1 + zz)**3 + 2 * Om_r * (1 + zz)**4 - 2 * Om_L, 0, 2)
+assert abs(z_acc_r - z_acc) < 1e-3 and 2 * Om_r * (1 + z_acc) / Om_m < 1e-3
 assert close(t0, Planck18.age(0).to(u.Gyr).value, 5e-4) and round(t0, 2) == 13.79
 assert round(age(1 / (1 + z_acc)), 1) == 7.6
 assert round(age(1 / (1 + z_eq)) * 1e9, -3) == 51e3
