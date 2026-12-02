@@ -39,7 +39,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sympy as sp
 from scipy.integrate import quad
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 
 r, E, mu, k, hbar = sp.symbols("r E mu k hbar", positive=True)   # k = Z₁Z₂e²
 exponent = 2 / hbar * sp.integrate(sp.sqrt(2 * mu * (k / r - E)), (r, 0, k / E))
@@ -374,9 +374,9 @@ print(f"λ_D = {lambda_D * 1e8:.3f}·10⁻⁸ см;  для p + p f = {f_screen:
 2. Во сколько раз изменится $\langle\sigma v\rangle_{pp}$, если $T_c$
    Солнца возрастёт на 10 %? А для ${}^{14}$N + p? Используйте $\nu$.
 3. При какой температуре $\langle\sigma v\rangle$ реакции
-   $D + T \to {}^4\mathrm{He} + n$ максимально (при постоянном $S$)? Почему
-   на самом деле ответ иной? (Оценка: $\langle\sigma v\rangle$ при
-   постоянном $S$ монотонно растёт.) Найдите $E_0$ при $kT = 10$ кэВ.
+   $D + T \to {}^4\mathrm{He} + n$ максимально, если считать $S$
+   постоянным? Почему на самом деле максимум достигается при гораздо
+   меньшей температуре? Найдите $E_0$ при $kT = 10$ кэВ.
 4. Покажите, что для узкого резонанса $\nu = E_r/kT - 3/2$, и найдите
    температуру, при которой $\nu = 0$. Какой физический смысл у
    резонанса с $E_r < \frac32kT$?
@@ -390,13 +390,18 @@ print(f"λ_D = {lambda_D * 1e8:.3f}·10⁻⁸ см;  для p + p f = {f_screen:
 1. $E_G = 2\mu c^2(36\pi\alpha)^2$ с $\mu = 6$ а. е. м.: $E_G = 7{,}6$ ГэВ;
    при $kT = 69$ кэВ $E_0 = 2{,}1$ МэВ, $\Delta = 0{,}88$ МэВ, $\tau = 91$,
    $\nu = (\tau - 2)/3 \approx 30$. Энергии в пике — уже мегаэлектронвольты,
-   но барьер всё равно непроницаем в $e^{91}$ раз сильнее, чем для
-   надбарьерных частиц.
+   но вероятность туннелирования при $E_0$ всего
+   $e^{-\sqrt{E_G/E_0}} = e^{-60}$: из показателя $\tau = 91$ две трети
+   дают барьер ($\sqrt{E_G/E_0} = 2E_0/kT$) и одну треть — хвост
+   Максвелла ($E_0/kT$).
 2. pp: $1{,}1^{3{,}8} = 1{,}44$; ${}^{14}$N + p: $1{,}1^{19{,}6} = 6{,}5$.
-3. При постоянном $S$ скорость растёт монотонно: $\tau$ убывает с $T$.
-   В действительности у D + T есть резонанс ($S$ сильно растёт к
-   ~64 кэВ), и $\langle\sigma v\rangle$ максимальна при $kT \approx 65$ кэВ.
-   При $kT = 10$ кэВ $E_0 = 31$ кэВ.
+3. При постоянном $S$ скорость растёт, пока $\nu = (\tau - 2)/3 > 0$, т. е.
+   пока $\tau > 2$; точный интеграл даёт максимум при $kT \approx 1{,}3$ МэВ,
+   когда барьер ($E_G = 1{,}18$ МэВ) уже почти не подавляет реакцию, а
+   множитель $(kT)^{-1/2}$ высокотемпературного предела начинает
+   убывать. В действительности у D + T есть резонанс ($S$ сильно растёт
+   к ~64 кэВ и затем падает), и $\langle\sigma v\rangle$ максимальна уже
+   при $kT \approx 65$ кэВ. При $kT = 10$ кэВ $E_0 = 31$ кэВ.
 4. $\langle\sigma v\rangle \propto T^{-3/2}e^{-E_r/kT}$ ⇒
    $\nu = E_r/kT - 3/2$; $\nu = 0$ при $kT = \frac23E_r$. При
    $E_r < \frac32 kT$ рост температуры *уменьшает* скорость: резонанс
@@ -467,8 +472,16 @@ assert round(sensitivity(CC, 8e8)) == 30
 # 2
 assert round(1.1**3.8, 2) == 1.44 and round(1.1**19.6, 1) == 6.5
 # 3
+assert round(math.sqrt(gamow_energy(*CC[2:]) / E0c)) == 60
+assert math.isclose(math.sqrt(gamow_energy(*CC[2:]) / E0c), 2 * E0c / (k_B * 8e8 / keV))
 DT = ("D+T", 1.0, 1, 1, 2.013553, 3.015501)
 assert round(peak(*DT[2:], 10 * keV / k_B)[0]) == 31
+# максимум ⟨σv⟩ при постоянном S — точным интегралом по E
+EG_DT = gamow_energy(*DT[2:])
+sv_const_S = lambda kT: kT**-1.5 * quad(lambda E: math.exp(-E / kT - math.sqrt(EG_DT / E)),
+                                        0, np.inf, limit=400)[0]
+kT_max = 10 ** minimize_scalar(lambda x: -sv_const_S(10**x), bounds=(1, 4), method="bounded").x
+assert round(EG_DT / 1e3, 2) == 1.18 and round(kT_max / 1e3, 1) == 1.3
 # 5
 alpha_saved = alpha
 alpha = 1.1 * alpha_saved
