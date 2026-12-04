@@ -177,8 +177,8 @@ for n in (1.5, 3):
 fig, ax = plt.subplots(figsize=(6.5, 3.8))
 for n, color in [(1.5, "tab:blue"), (3, "tab:red")]:
     x, rho_rel, _, m_rel = lane_emden(n).profiles()
-    ax.plot(x, rho_rel, color=color, label=f"ρ/ρ_c, n = {n:g}")
-    ax.plot(x, m_rel, "--", color=color, label=f"m/M, n = {n:g}")
+    ax.plot(x, rho_rel, color=color, label=rf"$\rho/\rho_c$, n = {n:g}".replace(".", ","))
+    ax.plot(x, m_rel, "--", color=color, label=rf"$m/M$, n = {n:g}".replace(".", ","))
 ax.set(xlabel="r/R", ylabel="доля", xlim=(0, 1), ylim=(0, 1.02))
 ax.legend(fontsize=9, loc="center right")
 ax.grid(alpha=0.2)
@@ -344,11 +344,11 @@ lam_c = np.array([lam_contrast(x) for x in xe_grid])
 fig, ax = plt.subplots(figsize=(6.5, 3.6))
 ax.semilogx(lam_c[:, 1], lam_c[:, 0], color="tab:blue")
 ax.axvline(contrast_crit, color="0.6", lw=0.8, ls="--")
-ax.annotate(f"ρ_c/ρ_e = {contrast_crit:.0f}", (contrast_crit, lam_max),
+ax.annotate(rf"$\rho_c/\rho_e$ = {contrast_crit:.0f}", (contrast_crit, lam_max),
             xytext=(contrast_crit * 4, lam_max - 0.25), fontsize=9,
             arrowprops=dict(arrowstyle="->", color="0.4"))
 ax.axhline(0, color="0.8", lw=0.6)
-ax.set(xlabel="контраст плотности ρ_c/ρ_e", ylabel="λ = −ER/(GM²)", xlim=(1, 3e5),
+ax.set(xlabel=r"контраст плотности $\rho_c/\rho_e$", ylabel="λ = −ER/(GM²)", xlim=(1, 3e5),
        ylim=(-1.5, 0.45))
 ax.grid(alpha=0.2)
 fig.tight_layout()

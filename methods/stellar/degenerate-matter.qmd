@@ -198,7 +198,7 @@ M_line = np.linspace(0.05, 1.6, 200)
 ax.plot([radius_nr(M * M_sun) / 1e5 for M in M_line], M_line, "--", color="0.5",
         label="политропа n = 3/2")
 ax.axhline(m_chandrasekhar(2) / M_sun, color="tab:red", lw=0.8)
-ax.text(17000, m_chandrasekhar(2) / M_sun + 0.03, "M_Ch", color="tab:red", fontsize=9)
+ax.text(17000, m_chandrasekhar(2) / M_sun + 0.03, r"$M_{\rm Ch}$", color="tab:red", fontsize=9)
 for name, M in [("40 Eri B", 0.573), ("Сириус B", 1.018)]:
     R = np.interp(M, M_wd, R_wd) / 1e5
     ax.plot(R, M, "o", color="tab:orange")
@@ -304,7 +304,7 @@ for ax in (ax1, ax2):
     ax.set(ylim=(0, 2.3), ylabel="M / M☉")
     ax.grid(alpha=0.2, which="both")
 ax1.semilogx(rho_c_ns, ns[:, 0] / M_sun, color="tab:blue")
-ax1.set_xlabel("ρ_c, г/см³")
+ax1.set_xlabel(r"$\rho_c$, г/см³")
 ax2.plot(ns[:, 1] / 1e5, ns[:, 0] / M_sun, color="tab:blue")
 ax2.set(xlabel="R, км", xlim=(0, 40))
 ax2.text(20, 2.18, "PSR J0740+6620", fontsize=9, color="tab:green")

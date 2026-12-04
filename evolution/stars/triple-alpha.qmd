@@ -218,11 +218,11 @@ ax2.semilogy(T_grid / 1e8, eps, color="tab:red")
 L_per_g = (const.L_sun / const.M_sun).cgs.value
 ax2.axhline(L_per_g, color="0.5", lw=0.8)
 ax2.text(2.2, L_per_g * 3, "L☉/M☉", fontsize=9, color="0.4")
-ax2.set(xlabel="T, 10⁸ К", ylabel="ε_3α, эрг·г⁻¹·с⁻¹")
+ax2.set(xlabel="T, 10⁸ К", ylabel=r"$\varepsilon_{3\alpha}$, эрг·г⁻¹·с⁻¹")
 ax2.grid(alpha=0.2, which="both")
 ax3 = ax2.twinx()
 ax3.plot(T_grid / 1e8, nu_grid, "--", color="tab:blue")
-ax3.set_ylabel("ν", color="tab:blue")
+ax3.set_ylabel("ν", color="tab:blue", rotation=0, labelpad=8)
 fig.tight_layout()
 print(f"ν(10⁸ К) = {np.interp(1e8, T_grid, nu_grid):.1f}")
 ```

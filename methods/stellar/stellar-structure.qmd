@@ -302,8 +302,8 @@ for M in (1, 10, 100):
 #| label: fig-eddington-ml
 #| fig-cap: "Стандартная модель Эддингтона с томсоновской непрозрачностью (X = 0,7, μ = 0,61): светимость L = (1 − β)L_Edd (сплошная линия) и эддингтоновский предел L_Edd (штриховая) в зависимости от массы. При малых массах L ∝ M³, при больших светимость приближается к пределу и растёт пропорционально M. Для Солнца модель завышает светимость в 16 раз: в его недрах непрозрачность много выше томсоновской."
 fig, ax = plt.subplots(figsize=(6.5, 3.8))
-ax.loglog(masses, L_model, color="tab:red", label="модель Эддингтона, κ = κ_es")
-ax.loglog(masses, masses * L_edd_sun / L_sun, "--", color="0.4", label="L_Edd")
+ax.loglog(masses, L_model, color="tab:red", label=r"модель Эддингтона, $\kappa = \kappa_{\rm es}$")
+ax.loglog(masses, masses * L_edd_sun / L_sun, "--", color="0.4", label=r"$L_{\rm Edd}$")
 ax.plot([1], [1], "o", color="tab:orange", label="Солнце")
 ax.set(xlabel="M / M☉", ylabel="L / L☉", xlim=(masses[0], masses[-1]))
 ax.legend(fontsize=9, loc="lower right")
