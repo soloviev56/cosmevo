@@ -223,14 +223,14 @@ $\nu \approx 20$ (численные значения выше совпадаю�
 
 ```{python}
 #| label: fig-sensitivity
-#| fig-cap: "Скорости ⟨σv⟩ трёх реакций как функции температуры, нормированные на значение в центре Солнца (вертикальная линия). Наклоны в логарифмическом масштабе — показатели ν: около 4 для p + p, 16 для ³He + ³He и 20 для ¹⁴N + p; удвоение температуры ускоряет ключевую реакцию CNO-цикла почти в 200 тысяч раз."
+#| fig-cap: "Скорости ⟨σv⟩ трёх реакций как функции температуры, нормированные на значение в центре Солнца (вертикальная линия). Наклоны в логарифмическом масштабе — показатели ν: около 4 для p + p, 16 для ³He + ³He и 20 для ¹⁴N + p; удвоение температуры ускоряет ключевую реакцию CNO-цикла примерно в 170 тысяч раз."
 T_grid = np.logspace(math.log10(5e6), math.log10(5e7), 60)
 fig, ax = plt.subplots(figsize=(6.5, 4))
 for (name, S0, *ZA), color in zip(REACTIONS, ["tab:blue", "tab:green", "tab:red"]):
     rates = np.array([sigma_v(S0, *ZA, T) for T in T_grid])
     ax.loglog(T_grid, rates / sigma_v(S0, *ZA, T_sun), color=color, label=name)
 ax.axvline(T_sun, color="0.6", ls="--", lw=0.8)
-ax.set(xlabel="T, К", ylabel="⟨σv⟩ / ⟨σv⟩(T_c☉)", ylim=(1e-10, 1e10))
+ax.set(xlabel="T, К", ylabel=r"$\langle\sigma v\rangle\, /\, \langle\sigma v\rangle(T_{c\odot})$", ylim=(1e-10, 1e10))
 ticks = [5e6, 1e7, 2e7, 5e7]
 ax.set_xticks(ticks, [f"{t / 1e7:g}·10⁷".replace(".", ",") for t in ticks])
 ax.set_xticks([], minor=True)
@@ -454,7 +454,7 @@ for reaction, nu_text in zip(REACTIONS, (3.8, 15.6, 19.6)):
     assert round(sensitivity(reaction, T_sun), 1) == nu_text
 assert round(peak(*REACTIONS[0][2:], T_sun)[0]) == 6 and round(peak(*REACTIONS[2][2:], T_sun)[0]) == 27
 ratio2 = sigma_v(*N14[1:], 2 * T_sun) / sigma_v(*N14[1:], T_sun)
-assert round(ratio2, -4) == 170000                            # «почти в 200 тысяч раз»
+assert round(ratio2, -4) == 170000                            # «примерно в 170 тысяч раз»
 tau_p = 1 / (n_p * sv_pp) / yr
 assert 3e9 < tau_p < 3e10
 sv33 = sigma_v(*REACTIONS[1][1:], T_sun)
