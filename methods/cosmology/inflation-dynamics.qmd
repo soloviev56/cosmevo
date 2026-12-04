@@ -229,7 +229,7 @@ for phi0, dphi0 in [(16, 8), (16, -8), (10, 6), (14, 0), (4, 8), (17, -3), (8, -
     tt = np.linspace(0, sol.t[-1], 4000)
     ax.plot(sol.sol(tt)[0], sol.sol(tt)[1], lw=1)
     ax.plot(phi0, dphi0, "ko", ms=3)
-ax.set(xlabel="φ / M_Pr", ylabel="φ̇ / (m M_Pr)", xlim=(-3, 18), ylim=(-9, 9))
+ax.set(xlabel=r"$\varphi / M_{\rm Pr}$", ylabel=r"$\dot\varphi / (m M_{\rm Pr})$", xlim=(-3, 18), ylim=(-9, 9))
 ax.grid(alpha=0.2)
 fig.tight_layout()
 ```

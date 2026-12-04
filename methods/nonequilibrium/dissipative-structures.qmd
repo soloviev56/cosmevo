@@ -307,7 +307,7 @@ k_line = np.linspace(0.01, 2.0, 400)
 J_num = sp.lambdify((B, k2), Jk.subs({A: A_T, Dx: Dx_T, Dy: Dy_T}), "numpy")
 for Bv, c in ((6.4, "tab:blue"), (B_T_val, "k"), (B_run, "tab:red")):
     growth = [np.linalg.eigvals(np.array(J_num(Bv, kv**2), dtype=float)).real.max() for kv in k_line]
-    ax1.plot(k_line, growth, color=c, label=f"B = {Bv:.2f}")
+    ax1.plot(k_line, growth, color=c, label=f"B = {Bv:.2f}".replace(".", ","))
 ax1.axhline(0, color="0.5", lw=0.7)
 ax1.axvline(k_c_val, color="0.5", ls=":", lw=0.8)
 ax1.set(xlabel="k", ylabel="max Re λ", ylim=(-0.6, 0.6))
