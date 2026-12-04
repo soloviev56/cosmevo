@@ -360,19 +360,23 @@ T_pp = [brentq(lambda T: eps_pp(r, T) - 1e-2, 1e5, 1e9) for r in rho_grid[rho_gr
 T_3a = [brentq(lambda T: eps_3alpha(r, T) - 10, 1e7, 1e10) for r in rho_grid]
 fig, axes = plt.subplots(1, 2, figsize=(8.5, 4.2))
 panels = [("H", (0.05, 0.1, 0.3, 1.0)), ("He", (0.3, 0.45, 0.7)), ("CO", (1.1, 1.3, 1.5))]
+label_shift = {("H", 0.1): (14, 5), ("He", 0.3): (16, -12), ("He", 0.45): (22, 2),   # сдвиги подписей, pt
+               ("He", 0.7): (22, 2), ("CO", 1.1): (8, -10)}
 for ax, group in zip(axes, (panels[:1], panels[1:])):
     for comp, masses in group:
         for M in masses:
             rho, T = track(M, comp, np.linspace(-10, 45, 56))
             line, = ax.loglog(rho, T, lw=1.4, ls="-" if comp != "CO" else "-.")
             i = np.nanargmax(T) if M < 1.45 else np.flatnonzero(np.isfinite(T))[-8]
-            ax.annotate(f"{M} M☉" if comp == "H" else f"{M} ({comp})", (rho[i], T[i]),
-                        xytext=(0, 5) if comp != "CO" else (8, -2), textcoords="offset points",
-                        fontsize=8, color=line.get_color(), ha="center" if comp != "CO" else "left")
+            label = (f"{M} M☉" if comp == "H" else f"{M} ({comp})").replace(".", ",")
+            ax.annotate(label, (rho[i], T[i]),
+                        xytext=label_shift.get((comp, M), (0, 5) if comp != "CO" else (8, -2)),
+                        textcoords="offset points", fontsize=8, color=line.get_color(),
+                        ha="center" if comp != "CO" else "left")
     ax.loglog(rho_grid, fermi_temperature(rho_grid, 2.0), "k--", lw=0.8)
-    ax.set(xlabel="ρ_c, г/см³")
+    ax.set(xlabel=r"$\rho_c$, г/см³")
     ax.grid(alpha=0.2, which="major")
-axes[0].set(xlim=(1, 1e7), ylim=(1e5, 2e8), ylabel="T_c, К")
+axes[0].set(xlim=(1, 1e7), ylim=(1e5, 2e8), ylabel=r"$T_c$, К")
 axes[1].set(xlim=(1, 1e10), ylim=(1e6, 5e9))
 axes[0].loglog(rho_grid[rho_grid < 1e6], T_pp, color="0.3", lw=2.5, alpha=0.5)
 axes[0].text(1.5, 9e6, "зажигание\npp-цепочки", color="0.3", fontsize=8)
@@ -380,8 +384,8 @@ axes[1].loglog(rho_grid, T_3a, color="0.3", lw=2.5, alpha=0.5)
 axes[1].text(1e8, 1.1e8, "зажигание 3α", color="0.3", fontsize=8)
 axes[1].axhspan(6e8, 8e8, color="0.5", alpha=0.25)
 axes[1].text(1.5, 1e9, "¹²C + ¹²C", color="0.3", fontsize=8)
-axes[0].text(2e4, 1.1e8, "kT = E_F", fontsize=8)
-axes[1].text(2.5e6, 2.5e9, "kT = E_F", fontsize=8)
+axes[0].text(2e4, 1.1e8, r"$kT = E_F$", fontsize=8)
+axes[1].text(2.5e6, 2.5e9, r"$kT = E_F$", fontsize=8)
 fig.tight_layout()
 ```
 
