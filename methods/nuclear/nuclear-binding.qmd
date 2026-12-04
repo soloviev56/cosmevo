@@ -208,7 +208,7 @@ print(f"r₀ из кулоновского члена: {r0:.2f} фм")
 
 ```{python}
 #| label: fig-shells
-#| fig-cap: "Отклонение измеренной энергии связи от формулы Вайцзеккера (A ≥ 20) как функция числа нейтронов N. Вертикальные линии — магические числа 28, 50, 82, 126: ядра с заполненными оболочками связаны сильнее капельной модели, сильнее всего — дважды магическое ¹³²Sn (Z = 50, N = 82). За верхним краем рисунка — четыре лёгких нейтронно-избыточных ядра с A = 20–23 (остатки до 27 МэВ), для которых капельная модель плоха."
+#| fig-cap: "Отклонение измеренной энергии связи от формулы Вайцзеккера (A ≥ 20) как функция числа нейтронов N. Вертикальные линии — магические числа 28, 50, 82, 126: ядра с заполненными оболочками связаны сильнее капельной модели; среди ядер с A > 40 сильнее всего — дважды магическое ¹³²Sn (Z = 50, N = 82, +13,4 МэВ). Лёгкие нейтронно-избыточные ядра (изотопы B–O с A = 20–26) капельная модель описывает плохо: у них остатки до 14 МэВ, а у четырёх ядер с A = 20–23 — до 27 МэВ, они за верхним краем рисунка."
 fig, ax = plt.subplots(figsize=(7.5, 3.6))
 ax.plot(N[sel], resid[sel], ".", ms=2, color="tab:blue")
 for magic in (28, 50, 82, 126):
@@ -422,6 +422,9 @@ assert round(sel.sum(), -2) == 2500 and round(rms) == 3 and round(r0, 2) == 1.24
 assert round(100 * np.median(np.abs(resid[sel]) / B[sel]), 1) == 0.2
 assert round(B[sel].min(), -1) == 90 and round(B[sel].max(), -1) == 1960
 assert np.argmax(resid[sel & (A > 40)]) == np.flatnonzero((Z[sel & (A > 40)] == 50) & (A[sel & (A > 40)] == 132))[0]
+m_light = sel & (A <= 40) & (resid > 11)
+assert A[m_light].min() == 20 and A[m_light].max() == 26 and set(Z[m_light]) <= {5, 6, 7, 8}
+assert round(resid[sel & (A <= 40) & (resid < 15)].max()) == 14 and round(resid[i_sn], 1) == 13.4
 assert round(resid[sel].max()) == 27 and outside.sum() == 4 and A[outside].min() == 20 and A[outside].max() == 23
 assert round(math.log10(ratio_scales)) == 6 and round(0.6 * eps_F) == 22
 assert round(0.165, 1) == 0.2 and round(Q_pp / 4, 1) == 6.7 and round(e_chem / 18, 3) == 0.165
