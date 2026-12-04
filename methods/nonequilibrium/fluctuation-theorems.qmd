@@ -218,11 +218,11 @@ $$
 
 ```{python}
 #| label: fig-crooks-lattice
-#| fig-cap: "Решёточная модель (5 узлов, 6 шагов протокола), точный перебор траекторий. Слева: распределения работы в прямом процессе P_F(W) и обращённой работы в обратном P_R(−W) (работа принимает дискретные значения с шагом 0,5 kT); пунктир — ΔF, вероятности с W < ΔF — «нарушения» второго начала. Справа: ln[P_F(W)/P_R(−W)] против W — прямая β(W − ΔF) с единичным наклоном."
+#| fig-cap: "Решёточная модель (5 узлов, 6 шагов протокола), точный перебор траекторий. Слева: распределения работы в прямом процессе P_F(W) и обращённой работы в обратном P_R(−W) (работа принимает дискретные значения с шагом 0,5 kT); пунктир — ΔF: здесь распределения пересекаются, синие столбики левее него — «нарушения» второго начала. Справа: ln[P_F(W)/P_R(−W)] против W — прямая β(W − ΔF) с единичным наклоном."
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6))
 wF = np.array(sorted(PW_F)); wR = np.array(sorted(PW_R))
-ax1.vlines(wF - 0.03, 0, [PW_F[w] for w in wF], color="tab:blue", lw=3, label="P_F(W)")
-ax1.vlines(wR + 0.03, 0, [PW_R[w] for w in wR], color="tab:orange", lw=3, label="P_R(−W)")
+ax1.vlines(wF - 0.03, 0, [PW_F[w] for w in wF], color="tab:blue", lw=3, label=r"$P_F(W)$")
+ax1.vlines(-wR + 0.03, 0, [PW_R[w] for w in wR], color="tab:orange", lw=3, label=r"$P_R(-W)$")   # обращённая работа −W_R
 ax1.axvline(dF, ls="--", color="k", lw=1)
 ax1.set(xlabel="W / kT", ylabel="вероятность")
 ax1.legend(fontsize=8)
@@ -230,7 +230,7 @@ ax1.grid(alpha=0.2)
 wc = np.array(common)
 ax2.plot(wc, [math.log(PW_F[w] / PW_R[round(-w, 9)]) for w in wc], "o", color="k", ms=4)
 ax2.plot(wc, wc - dF, color="tab:red", lw=1)
-ax2.set(xlabel="W / kT", ylabel="ln[P_F(W) / P_R(−W)]")
+ax2.set(xlabel="W / kT", ylabel=r"$\ln[P_F(W) / P_R(-W)]$")
 ax2.grid(alpha=0.2)
 fig.tight_layout()
 ```
@@ -334,10 +334,10 @@ def hist_weights(w):
 
 for ax, tau in zip(axes, (0.1, 1.0)):
     WF, WR = runs[tau]
-    ax.hist(WF, bins=bins, weights=hist_weights(WF), alpha=0.5, color="tab:blue", label="P_F(W)")
-    ax.hist(-WR, bins=bins, weights=hist_weights(WR), alpha=0.5, color="tab:orange", label="P_R(−W)")
+    ax.hist(WF, bins=bins, weights=hist_weights(WF), alpha=0.5, color="tab:blue", label=r"$P_F(W)$")
+    ax.hist(-WR, bins=bins, weights=hist_weights(WR), alpha=0.5, color="tab:orange", label=r"$P_R(-W)$")
     ax.axvline(dF_trap, ls="--", color="k", lw=1)
-    ax.set(xlabel="W / kT", title=f"τ = {tau}", yscale="log", ylim=(1e-3, 5))
+    ax.set(xlabel="W / kT", title=f"τ = {tau}".replace(".", ","), yscale="log", ylim=(1e-3, 5))
     ax.grid(alpha=0.2)
 axes[0].set_ylabel("плотность")
 axes[0].legend(fontsize=8)
