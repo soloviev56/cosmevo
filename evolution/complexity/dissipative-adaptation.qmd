@@ -246,13 +246,13 @@ $\bar p_i = \langle e^{-E_i(t)}/Z(t)\rangle$, и выпуклость экспо
 
 ```{python}
 #| label: fig-dissipative-adaptation
-#| fig-cap: "Слева: распределение ранговой корреляции между поглощаемой в состоянии мощностью и обогащением заселённости ln(p̄/p_eq) по 150 случайным сетям из 10 состояний для трёх частот накачки (A = 2 kT). При медленной накачке корреляция почти всегда положительна, при быстрой — всегда отрицательна. Справа: одна сеть при ω = 0,05 и ω = 5 — обогащение против поглощаемой мощности (мощность в долях максимальной для данной частоты; отрицательная — состояние в среднем отдаёт работу)."
+#| fig-cap: "Слева: распределение ранговой корреляции между поглощаемой в состоянии мощностью и обогащением заселённости $\\ln(\\bar p/p_\\mathrm{eq})$ по 150 случайным сетям из 10 состояний для трёх частот накачки (A = 2 kT). При медленной накачке корреляция почти всегда положительна, при быстрой — всегда отрицательна. Справа: одна сеть при ω = 0,05 и ω = 5 — обогащение против поглощаемой мощности (мощность в долях максимальной для данной частоты; отрицательная — состояние в среднем отдаёт работу)."
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
 bins = np.linspace(-1, 1, 21)
 for om, color in zip(omegas, ("tab:blue", "tab:green", "tab:red")):
-    ax1.hist(scan[om][:, 0], bins=bins, histtype="step", lw=1.6, color=color, label=f"ω = {om:g}")
+    ax1.hist(scan[om][:, 0], bins=bins, histtype="step", lw=1.6, color=color, label=f"ω = {om:g}".replace(".", ","))
 ax1.axvline(0, color="0.5", lw=0.8)
-ax1.set(xlabel="ρ Спирмена: мощность ↔ ln(p̄/p_eq)", ylabel="число сетей (из 150)")
+ax1.set(xlabel=r"ρ Спирмена: мощность ↔ $\ln(\bar p/p_\mathrm{eq})$", ylabel="число сетей (из 150)")
 ax1.legend(fontsize=8, loc="upper center")
 
 rng_demo = np.random.default_rng(5)
@@ -264,9 +264,9 @@ for om, color, marker in ((0.05, "tab:blue", "o"), (5.0, "tab:red", "s")):
     t = (np.arange(40) + 0.5) * dt
     pw = (tr * 2.0 * dd[None, :] * om * np.cos(om * t)[:, None]).mean(axis=0) / tr.mean(axis=0)
     ax2.scatter(pw / pw.max(), np.log(tr.mean(axis=0) / p_eq_d), color=color, marker=marker,
-                label=f"ω = {om:g}")
+                label=f"ω = {om:g}".replace(".", ","))
 ax2.axhline(0, color="0.5", lw=0.8)
-ax2.set(xlabel="мощность, поглощаемая в состоянии (в долях максимума)", ylabel="ln(p̄/p_eq)")
+ax2.set(xlabel="мощность, поглощаемая в состоянии (в долях максимума)", ylabel=r"$\ln(\bar p/p_\mathrm{eq})$")
 ax2.legend(fontsize=8)
 fig.tight_layout()
 ```

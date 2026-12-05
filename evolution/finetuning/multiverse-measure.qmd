@@ -317,8 +317,8 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
 Ht = np.linspace(0, 10, 200)
 for lam_v, color in ((0.3, "tab:blue"), (1.5, "tab:red")):
     k = 4 * math.pi * lam_v / 3
-    ax1.semilogy(Ht, np.exp(-k * Ht), color=color, ls="--", label=f"доля f, λ = {lam_v}")
-    ax1.semilogy(Ht, np.exp((3 - k) * Ht), color=color, label=f"объём $V_{{\\rm ложн}}$, λ = {lam_v}")
+    ax1.semilogy(Ht, np.exp(-k * Ht), color=color, ls="--", label=f"доля f, λ = {lam_v}".replace(".", ","))
+    ax1.semilogy(Ht, np.exp((3 - k) * Ht), color=color, label=f"объём $V_{{\\rm ложн}}$, λ = {lam_v}".replace(".", ","))
 ax1.set(xlabel="Ht", ylabel="относительно начального", ylim=(1e-6, 1e12))
 ax1.legend(fontsize=8)
 ax1.grid(alpha=0.2, which="both")
