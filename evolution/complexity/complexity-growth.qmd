@@ -260,7 +260,9 @@ bins = np.linspace(0, 260, 53)
 ax2.hist(x_passive, bins=bins, color="tab:blue", alpha=0.6, label="пассивная")
 ax2.hist(x_driven, bins=bins, color="tab:orange", alpha=0.6, label="активная (μ = 0,05σ)")
 ax2.axvline(0, color="k", lw=2)
-ax2.text(4, ax2.get_ylim()[1] * 0.9, "стенка", fontsize=8)
+y_top = ax2.get_ylim()[1]
+ax2.annotate("стенка", xy=(0, 0.8 * y_top), xytext=(60, 0.9 * y_top), fontsize=8,     # подпись вне столбиков
+             arrowprops=dict(arrowstyle="->", lw=0.6))
 ax2.set(xlabel="x при t = 2000", ylabel="число линий")
 ax2.legend(fontsize=7.5)
 ax3.semilogx(checkpoints, fine, color="0.3", label="тонкое описание (≈ энтропия)")

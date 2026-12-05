@@ -135,8 +135,8 @@ for r, e in eff.items():
 #| fig-cap: "Модельный четырёхлетний транзитный обзор звёзд солнечного типа (шум 60 ppm на 6,5 ч, порог 7,1σ, не менее трёх транзитов). Слева — эффективность: доля *транзитных* планет радиусом 1; 1,5 и 2 R⊕, которые обзор находит, в зависимости от периода. Справа — полная вероятность обнаружения (эффективность × вероятность транзита R☉/a, штрих). При таком шуме двойник Земли с периодом в год не обнаруживается совсем, планета радиусом 1,5 R⊕ — в 0,4 % систем, где она есть. Планета размером с Землю теряется уже при периоде около двух месяцев; при периодах больше 1,3 года три транзита укладываются в обзор лишь при удачной фазе."
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.6))
 for (r, e), c in zip(eff.items(), ["tab:green", "tab:blue", "tab:red"]):
-    ax1.semilogx(periods, e, color=c, label=f"R = {r:g} R⊕")
-    ax2.loglog(periods, np.maximum(e * geom, 1e-6), color=c, label=f"R = {r:g} R⊕")
+    ax1.semilogx(periods, e, color=c, label=f"R = {r:g} R⊕".replace(".", ","))
+    ax2.loglog(periods, np.maximum(e * geom, 1e-6), color=c, label=f"R = {r:g} R⊕".replace(".", ","))
 ax2.loglog(periods, geom, "k--", lw=0.8, label="вероятность транзита")
 for ax in (ax1, ax2):
     ax.axvline(365.25, color="gray", lw=0.6, ls=":")

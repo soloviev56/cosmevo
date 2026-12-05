@@ -280,7 +280,7 @@ for name, (rho, t_He) in regimes.items():
 
 ```{python}
 #| label: fig-hoyle-window
-#| fig-cap: "Одно-зонная модель горения гелия при постоянной мощности. Слева: конечные массовые доли углерода (сплошные) и кислорода (штриховые) в зависимости от сдвига состояния Хойла для маломассивной (ρ = 10⁴ г/см³, t_He = 10⁸ лет) и массивной (ρ = 10³ г/см³, t_He = 10⁶ лет) звезды; серая полоса — окно ±100 кэВ из ранних расчётов. При δE_R > +175 кэВ почти весь углерод и кислород успевает перейти в ²⁴Mg, и модель без дальнейших α-захватов неприменима — эта область не показана. Справа: начальная температура горения (при X_He = 1); точки — модель, линия — оценка δT/T = δE_R/(E_R − 3kT)."
+#| fig-cap: "Одно-зонная модель горения гелия при постоянной мощности. Слева: конечные массовые доли углерода (сплошные) и кислорода (штриховые) в зависимости от сдвига состояния Хойла для маломассивной (ρ = 10⁴ г/см³, $t_\\mathrm{He} = 10^8$ лет) и массивной (ρ = 10³ г/см³, $t_\\mathrm{He} = 10^6$ лет) звезды; серая полоса — окно ±100 кэВ из ранних расчётов. При $\\delta E_R > +175$ кэВ почти весь углерод и кислород успевает перейти в ²⁴Mg, и модель без дальнейших α-захватов неприменима — эта область не показана. Справа: начальная температура горения (при $X_\\mathrm{He} = 1$); точки — модель, линия — оценка $\\delta T/T = \\delta E_R/(E_R - 3kT)$."
 shifts = np.unique(np.r_[np.arange(-0.3, 0.176, 0.025), np.arange(-0.1, 0.05, 0.005)].round(3))  # выше +175 кэВ цепочка до ²⁴Mg уже не замыкает горение
 scan = {name: [helium_core(rho, t_He, dE) for dE in shifts] for name, (rho, t_He) in regimes.items()}
 X_scan = {name: np.array([r[0] for r in rows]) for name, rows in scan.items()}
@@ -296,10 +296,10 @@ for name, X in X_scan.items():
     kT00 = k_MeV * T00 * 1e9
     ax2.plot(shifts * 1e3, T00 * (1 + shifts / (E_R - 3 * kT00)), color=colors[name], lw=0.8)
 ax1.axvspan(-100, 100, color="0.9", zorder=0)
-ax1.set(xlabel="δE_R, кэВ", ylabel="массовая доля", ylim=(1e-8, 2))
+ax1.set(xlabel=r"$\delta E_R$, кэВ", ylabel="массовая доля", ylim=(1e-8, 2))
 ax1.legend(fontsize=7, loc="lower left")
 ax1.grid(alpha=0.2, which="both")
-ax2.set(xlabel="δE_R, кэВ", ylabel="T₉ в начале горения")
+ax2.set(xlabel=r"$\delta E_R$, кэВ", ylabel="T₉ в начале горения")
 ax2.legend(fontsize=8)
 ax2.grid(alpha=0.2)
 fig.tight_layout()
@@ -478,7 +478,7 @@ $m_q$ и около 0,4 % в сторону уменьшения, в целом 
 
 ```{python}
 #| label: fig-hoyle-mq
-#| fig-cap: "Плоскость производных обратных длин рассеяния Ā_s, Ā_t. Закрашенные полосы — значения, при которых изменение массы лёгких кварков на 1 % (светлая) и 5 % (тёмная) сдвигает состояние Хойла не больше чем на 100 кэВ (по формуле Эпельбаума и др., 2013, с постоянным членом Лэде и др., 2020). Точка — оценка ЭТП NNLO с погрешностями. Штриховая линия — ∂E_R/∂M_π = 0."
+#| fig-cap: "Плоскость производных обратных длин рассеяния $\\bar A_s$, $\\bar A_t$. Закрашенные полосы — значения, при которых изменение массы лёгких кварков на 1 % (светлая) и 5 % (тёмная) сдвигает состояние Хойла не больше чем на 100 кэВ (по формуле Эпельбаума и др., 2013, с постоянным членом Лэде и др., 2020). Точка — оценка ЭТП NNLO с погрешностями. Штриховая линия — $\\partial E_R/\\partial M_\\pi = 0$."
 As_grid, At_grid = np.meshgrid(np.linspace(-1, 1, 401), np.linspace(-1, 1, 401))
 shift_per_unit = abs(K_q * M_pi * dER_dMpi(As_grid, At_grid))          # МэВ на единицу δm_q/m_q
 fig, ax = plt.subplots(figsize=(4.6, 4.2))
@@ -486,7 +486,7 @@ for frac, color in ((0.01, "#c6dbef"), (0.05, "#4292c6")):
     ax.contourf(As_grid, At_grid, (shift_per_unit * frac < 0.1).astype(float), levels=[0.5, 1.5], colors=[color])
 ax.contour(As_grid, At_grid, dER_dMpi(As_grid, At_grid), levels=[0], colors="k", linestyles="--", linewidths=0.8)
 ax.errorbar([As0], [At0], xerr=[[0.23], [0.25]], yerr=[[0.10], [0.10]], fmt="o", color="tab:red", ms=4, capsize=3)
-ax.set(xlabel="Ā_s", ylabel="Ā_t", xlim=(-1, 1), ylim=(-1, 1), xticks=np.linspace(-1, 1, 5), yticks=np.linspace(-1, 1, 5))
+ax.set(xlabel=r"$\bar A_s$", ylabel=r"$\bar A_t$", xlim=(-1, 1), ylim=(-1, 1), xticks=np.linspace(-1, 1, 5), yticks=np.linspace(-1, 1, 5))
 ax.grid(alpha=0.2)
 fig.tight_layout()
 ```

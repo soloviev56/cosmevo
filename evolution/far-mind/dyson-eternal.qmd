@@ -262,7 +262,7 @@ print(f"энтропия горизонта де Ситтера: {S_dS_bits:.0e}
 
 ```{python}
 #| label: fig-dyson
-#| fig-cap: "Стратегия Дайсона с гибернацией (α = 3/8, θ₀ = 300 К, Q = 10³³). Слева: температура жизни θ(t) (доля активности g = θ/θ₀ идёт так же), температура реликтового излучения в ΛCDM (Planck18) и температура горизонта де Ситтера T_dS; в открытой Вселенной без Λ фон остывал бы как 1/t (штрих). Справа: прожитое субъективное время u как функция израсходованной энергии E. Без пола температуры (Дайсон) u уходит в бесконечность при конечной E = 1,4·10³⁸ эрг. В ΛCDM после t* ≈ 10⁹⁶ лет θ = T_dS, и u растёт лишь пропорционально E: u ≈ E/(kQT_dS); вертикаль — энергия покоя Местной группы (5·10¹² M☉)."
+#| fig-cap: "Стратегия Дайсона с гибернацией (α = 3/8, θ₀ = 300 К, Q = 10³³). Слева: температура жизни θ(t) (доля активности g = θ/θ₀ идёт так же), температура реликтового излучения в ΛCDM (Planck18) и температура горизонта де Ситтера $T_\\mathrm{dS}$; в открытой Вселенной без Λ фон остывал бы как 1/t (штрих). Справа: прожитое субъективное время u как функция израсходованной энергии E. Без пола температуры (Дайсон) u уходит в бесконечность при конечной E = 1,4·10³⁸ эрг. В ΛCDM после t* ≈ 10⁹⁶ лет θ = $T_\\mathrm{dS}$, и u растёт лишь пропорционально E: $u \\approx E/(kQT_\\mathrm{dS})$; вертикаль — энергия покоя Местной группы (5·10¹² M☉)."
 yrs = np.logspace(np.log10(t0 / YR), 120, 3000)
 ts = yrs * YR
 theta_D = THETA0 * (ts / t0)**(-3 / 8)
@@ -287,12 +287,12 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.9))
 ax1.loglog(yrs, theta_D, color="tab:blue", label="θ(t), α = 3/8")
 ax1.loglog(yrs, T_cmb, color="tab:red", label="реликт (ΛCDM)")
 ax1.loglog(yrs, Planck18.Tcmb0.value * t0 / ts, color="tab:red", ls="--", lw=0.8, label="фон ∝ 1/t (Λ = 0)")
-ax1.axhline(T_dS, color="k", ls=":", label="T_dS")
+ax1.axhline(T_dS, color="k", ls=":", label=r"$T_\mathrm{dS}$")
 ax1.set(xlabel="t, лет", ylabel="температура, К", ylim=(1e-35, 1e4))
 ax1.legend(fontsize=7, loc="upper right")
 ax2.loglog(E_D, u_D, color="tab:green", label="Дайсон (Λ = 0)")
 ax2.loglog(np.concatenate([E_D[E_D < E_star], E_L]), np.concatenate([u_D[E_D < E_star], u_L]),
-           color="tab:purple", ls="--", label="ΛCDM (θ ≥ T_dS)")
+           color="tab:purple", ls="--", label=r"ΛCDM (θ ≥ $T_\mathrm{dS}$)")
 ax2.axvline(E_avail, color="0.5", lw=0.8)
 ax2.text(E_avail / 3e6, 1e20, "Местная\nгруппа", fontsize=7)
 ax2.set(xlabel="израсходованная энергия E, эрг", ylabel="субъективное время u", xlim=(1e37, 1e70), ylim=(1e18, 1e85))

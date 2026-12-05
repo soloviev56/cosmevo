@@ -238,10 +238,10 @@ for z, c in zip((30, 20, 15), ("tab:red", "tab:orange", "tab:blue")):
     ax2.loglog(np.geomspace(1e4, 1e9, 60), [st.halo_virial(M, z, mu=1.22)[2] for M in np.geomspace(1e4, 1e9, 60)],
                color=c, label=f"z = {z}")
 ax1.axhline(1, color="k", lw=0.8)
-ax1.set(xlabel="M, M☉", ylabel="t_cool / t_ff", ylim=(1e-2, 1e5))
+ax1.set(xlabel="M, M☉", ylabel=r"$t_\mathrm{cool} / t_\mathrm{ff}$", ylim=(1e-2, 1e5))
 ax1.legend(fontsize=8)
 ax2.axhline(1e4, color="k", ls="--", lw=0.8)
-ax2.set(xlabel="M, M☉", ylabel="T_vir, К (μ = 1,22)")
+ax2.set(xlabel="M, M☉", ylabel=r"$T_\mathrm{vir}$, К (μ = 1,22)")
 for ax in (ax1, ax2):
     ax.grid(alpha=0.2)
 fig.tight_layout()
@@ -561,21 +561,21 @@ $\approx 27$ мК·$[(1+z)/10]^{1/2}$ (Фурланетто и др., 2006). В 
 
 ```{python}
 #| label: fig-dark-ages
-#| fig-cap: "Слева: температура реликтового излучения T_γ и газа T_m в тёмные века по модели cosmevo.recombination (без нагрева звёздами); пунктир — адиабата T ∝ (1+z)² от момента теплового отрыва z ≈ 125. Справа: глобальный сигнал 21 см при T_S = T_m — самое глубокое поглощение, возможное в стандартной физике (без нагрева и при полной связи T_S с газом), против частоты наблюдения; точка — центр и глубина профиля EDGES (Боуман и др., 2018). При z ≲ 15 (ν ≳ 90 МГц) газ, по-видимому, уже нагрет излучением первых источников, и кривая там — лишь формальный предел."
+#| fig-cap: "Слева: температура реликтового излучения $T_\\gamma$ и газа $T_m$ в тёмные века по модели cosmevo.recombination (без нагрева звёздами); пунктир — адиабата $T \\propto (1+z)^2$ от момента теплового отрыва z ≈ 125. Справа: глобальный сигнал 21 см при $T_S = T_m$ — самое глубокое поглощение, возможное в стандартной физике (без нагрева и при полной связи $T_S$ с газом), против частоты наблюдения; точка — центр и глубина профиля EDGES (Боуман и др., 2018). При z ≲ 15 (ν ≳ 90 МГц) газ, по-видимому, уже нагрет излучением первых источников, и кривая там — лишь формальный предел."
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.7))
 zz = np.geomspace(10, 1500, 300)
-ax1.loglog(1 + zz, T_gamma(zz), color="tab:red", label="T_γ")
-ax1.loglog(1 + zz, [T_m(z) for z in zz], color="tab:blue", label="T_m")
+ax1.loglog(1 + zz, T_gamma(zz), color="tab:red", label=r"$T_\gamma$")
+ax1.loglog(1 + zz, [T_m(z) for z in zz], color="tab:blue", label="$T_m$")
 zz_ad = zz[zz < z_dec]
 ax1.loglog(1 + zz_ad, T_gamma(z_dec) * ((1 + zz_ad) / (1 + z_dec))**2, "k--", lw=0.8, label="адиабата")
 ax1.set(xlabel="1 + z", ylabel="T, К")
 ax1.legend(fontsize=8)
 z_line = np.linspace(8, 60, 200)
 nu_obs = NU21 / (1 + z_line) / 1e6
-ax2.plot(nu_obs, [brightness_temperature(z, T_m(z)) * 1e3 for z in z_line], color="tab:blue", label="T_S = T_m")
+ax2.plot(nu_obs, [brightness_temperature(z, T_m(z)) * 1e3 for z in z_line], color="tab:blue", label="$T_S = T_m$")
 ax2.plot(78, -500, "o", color="tab:red", label="EDGES")
 ax2.axhline(0, color="k", lw=0.6)
-ax2.set(xlabel="ν, МГц", ylabel="δT_b, мК", ylim=(-600, 50))
+ax2.set(xlabel="ν, МГц", ylabel=r"$\delta T_b$, мК", ylim=(-600, 50))
 ax2.legend(fontsize=8, loc="lower right")
 for ax in (ax1, ax2):
     ax.grid(alpha=0.2)

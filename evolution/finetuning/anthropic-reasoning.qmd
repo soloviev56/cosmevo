@@ -284,7 +284,7 @@ $\rho_\Lambda$, и ответ, $x_{\rm obs}/x_{\max} = 1{,}2\cdot10^{-5}$,
 
 ```{python}
 #| label: fig-anthropic-weights
-#| fig-cap: "Слева: апостериорная вероятность «скорого конца» (N = 2·10¹¹ против 2·10¹⁴) в зависимости от априорной вероятности при SSA и SIA. Справа: апостериорное распределение x = ρ_Λ/ρ₁ (плотность на единицу ln x) при равномерном априорном распределении и весе, пропорциональном доле вещества в гало (сплошная); штриховая линия — наблюдаемое значение."
+#| fig-cap: "Слева: апостериорная вероятность «скорого конца» (N = 2·10¹¹ против 2·10¹⁴) в зависимости от априорной вероятности при SSA и SIA. Справа: апостериорное распределение $x = \\rho_\\Lambda/\\rho_1$ (плотность на единицу ln x) при равномерном априорном распределении и весе, пропорциональном доле вещества в гало (сплошная); штриховая линия — наблюдаемое значение."
 prior_grid = np.logspace(-4, 0, 200)
 ssa_post = prior_grid / N_short / (prior_grid / N_short + (1 - prior_grid) / N_long)
 sia_post = prior_grid
@@ -298,7 +298,7 @@ ax1.grid(alpha=0.2, which="both")
 norm = quad(f_halo, 0, x_max, limit=400, points=[1, 10, 100])[0]
 ax2.semilogx(x_grid, x_grid * f_halo(x_grid) / norm, color="tab:red")
 ax2.axvline(x_obs, color="0.4", ls="--")
-ax2.set(xlabel="x = ρ_Λ/ρ₁", ylabel="x · p(x)  (на единицу ln x)")
+ax2.set(xlabel=r"$x = \rho_\Lambda/\rho_1$", ylabel="x · p(x)  (на единицу ln x)")
 ax2.grid(alpha=0.2, which="both")
 fig.tight_layout()
 ```

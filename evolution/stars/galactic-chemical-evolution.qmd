@@ -161,7 +161,7 @@ $Z < Z_{\rm газ}/4$ при $\mu = 0{,}2$ — около 7 % вместо 41 %
 
 ```{python}
 #| label: fig-g-dwarf
-#| fig-cap: "Распределение долгоживущих звёзд по металличности (относительно металличности газа сегодня) при доле газа μ = 0,2. Слева — дифференциальное (по lg Z, логарифмическая шкала), справа — интегральное. Замкнутый ящик даёт много бедных металлами звёзд (проблема G-карликов), ящик с притоком — узкий пик у текущей металличности. Пунктир — Z_газ/4."
+#| fig-cap: "Распределение долгоживущих звёзд по металличности (относительно металличности газа сегодня) при доле газа μ = 0,2. Слева — дифференциальное (по lg Z, логарифмическая шкала), справа — интегральное. Замкнутый ящик даёт много бедных металлами звёзд (проблема G-карликов), ящик с притоком — узкий пик у текущей металличности. Пунктир — $Z_\\mathrm{газ}/4$."
 mu0 = 0.2
 x = np.linspace(1e-3, 0.999, 2000)                   # Z / Z_газ
 cum_closed = frac_closed(x, mu0)
@@ -173,7 +173,7 @@ for cum, name, c in ((cum_closed, "замкнутый ящик", "tab:red"), (cu
     ax2.plot(np.log10(x), cum, color=c, label=name)
 for ax in (ax1, ax2):
     ax.axvline(math.log10(0.25), color="k", ls=":", lw=0.8)
-    ax.set_xlabel("lg(Z / Z_газ)")
+    ax.set_xlabel(r"lg($Z / Z_\mathrm{газ}$)")
     ax.set_xlim(-2, 0)
     ax.grid(alpha=0.2)
 ax1.set_ylabel("dN / d lg Z (доля звёзд)")
@@ -271,9 +271,10 @@ bins = np.linspace(-3, 0.6, 73)
 for (name, m), c in zip(models.items(), ("tab:blue", "tab:red")):
     fe, of = brackets(m, ref)
     ok = m["X_Fe"] > 0
-    ax1.plot(fe[ok], of[ok], color=c, label=name)
+    label = name.replace("τ_in", r"$\tau_\mathrm{in}$")           # подпись в формате формулы
+    ax1.plot(fe[ok], of[ok], color=c, label=label)
     hist, _ = np.histogram(fe[ok], bins=bins, weights=m["psi"][ok])
-    ax2.step(bins[:-1], hist / hist.sum(), where="post", color=c, label=name)
+    ax2.step(bins[:-1], hist / hist.sum(), where="post", color=c, label=label)
 ax1.plot(feh[i_sun], ofe[i_sun], "o", color="tab:orange", ms=6, label="Солнце (модель)")
 ax1.set(xlabel="[Fe/H]", ylabel="[O/Fe]", xlim=(-3, 0.6), ylim=(-0.3, 0.7))
 ax2.set(xlabel="[Fe/H] звезды", ylabel="доля звёзд на интервал", xlim=(-3, 0.6))

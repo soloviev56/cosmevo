@@ -212,18 +212,19 @@ print(f"Старобинский: n_s ≈ 1 − 2/N = {1 - 2 / 60:.4f}, r ≈ 12
 
 ```{python}
 #| label: fig-ns-r
-#| fig-cap: "Предсказания медленного скатывания на плоскости (n_s, r) при N_* = 50 (кружки) и 60 (звёзды) e-фолдов: степенные потенциалы φ^p и модель Старобинского. Серые полосы — n_s ± 2σ по Planck 2018 (светлая) и по Planck + ACT DR6 + DESI (тёмная); пунктир — верхний предел r < 0,036 (BICEP/Keck 2018, 95 %). Полосы — одномерные интервалы, а не совместные контуры n_s–r из оригинальных работ."
+#| fig-cap: "Предсказания медленного скатывания на плоскости $(n_s, r)$ при $N_* = 50$ (кружки) и 60 (звёзды) e-фолдов: степенные потенциалы $\\varphi^p$ и модель Старобинского. Серые полосы — $n_s \\pm 2\\sigma$ по Planck 2018 (светлая) и по Planck + ACT DR6 + DESI (тёмная); пунктир — верхний предел $r < 0{,}036$ (BICEP/Keck 2018, 95 %). Полосы — одномерные интервалы, а не совместные контуры $n_s$–$r$ из оригинальных работ."
 fig, ax = plt.subplots(figsize=(6.4, 4.2))
 ax.axvspan(0.9649 - 2 * 0.0042, 0.9649 + 2 * 0.0042, color="0.88", zorder=0, label="Planck 2018 (±2σ)")
 ax.axvspan(0.9743 - 2 * 0.0034, 0.9743 + 2 * 0.0034, color="0.7", alpha=0.6, zorder=0, label="P-ACT-LB (±2σ)")
 ax.axhline(0.036, ls="--", color="k", lw=1)
+tex = {"φ^2/3": r"$\varphi^{2/3}$", "φ^1": r"$\varphi$", "φ^2": r"$\varphi^2$", "φ^4": r"$\varphi^4$"}
 colors = {"φ^2/3": "tab:purple", "φ^1": "tab:green", "φ^2": "tab:blue", "φ^4": "tab:orange", "Старобинский": "tab:red"}
 for name, color in colors.items():
     pts = [pred[(name, N)] for N in (50, 60)]
     ax.plot([q[0] for q in pts], [q[1] for q in pts], "-", color=color, lw=1)
-    ax.plot(*pts[0], "o", color=color, label=name)
+    ax.plot(*pts[0], "o", color=color, label=tex.get(name, name))
     ax.plot(*pts[1], "*", color=color, ms=10)
-ax.set(xlabel="n_s", ylabel="r", yscale="log", xlim=(0.94, 0.99), ylim=(1e-3, 0.5))
+ax.set(xlabel="$n_s$", ylabel="$r$", yscale="log", xlim=(0.94, 0.99), ylim=(1e-3, 0.5))
 ax.legend(fontsize=7, loc="lower right")
 ax.grid(alpha=0.2, which="both")
 fig.tight_layout()

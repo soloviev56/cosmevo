@@ -331,7 +331,7 @@ print(f"без поля: Φ_S = {singlet_yield(0.0, 1e6, B=0.0):.3f}")
 fig, ax = plt.subplots(figsize=(6, 3.6))
 for k in (1e5, 1e6, 1e7, 1e8):
     ax.plot(np.degrees(thetas), [singlet_yield(t, k) for t in thetas], label=f"$k = 10^{{{int(math.log10(k))}}}$ с⁻¹")
-ax.set(xlabel="θ, градусы", ylabel="выход синглета Φ_S")
+ax.set(xlabel="θ, градусы", ylabel=r"выход синглета $\Phi_S$")
 ax.legend(fontsize=8)
 ax.grid(alpha=0.2)
 fig.tight_layout()

@@ -113,7 +113,7 @@ print(f"сжигание 1 M☉ углерода при светимости 10�
 
 ```{python}
 #| label: fig-stages
-#| fig-cap: "Центральная температура и длительность стадий горения звезды 20 M☉ (Heger et al., 2003, табл. 1); пунктир — степенная подгонка t ∝ T^k по стадиям от углерода до кремния. Водород и гелий горят миллионы лет, кремний — недели."
+#| fig-cap: "Центральная температура и длительность стадий горения звезды 20 M☉ (Heger et al., 2003, табл. 1); пунктир — степенная подгонка $t \\propto T^k$ по стадиям от углерода до кремния. Водород и гелий горят миллионы лет, кремний — недели."
 fig, ax = plt.subplots(figsize=(5.8, 3.8))
 T9s = np.array([v[0] for v in heger20.values()])
 ts = np.array([v[1] for v in heger20.values()])
@@ -122,7 +122,7 @@ for name, (T9, t) in heger20.items():
     ax.annotate(name, (T9, t), textcoords="offset points", xytext=(-20, -12) if name == "Ne" else (6, 4), fontsize=9)
 Tfit = np.geomspace(0.7, 4, 50)
 fitc = np.polyfit(lgT, lgt, 1)
-ax.loglog(Tfit, 10**np.polyval(fitc, np.log10(Tfit)), "--", color="tab:red", label=f"t ∝ T^{slope:.0f}")
+ax.loglog(Tfit, 10**np.polyval(fitc, np.log10(Tfit)), "--", color="tab:red", label=f"$t \\propto T^{{{slope:.0f}}}$")
 ax.set(xlabel="центральная температура, 10⁹ К", ylabel="длительность, лет", xlim=(0.02, 6), ylim=(1e-3, 1e8))
 ax.legend(fontsize=8)
 ax.grid(alpha=0.2, which="both")
