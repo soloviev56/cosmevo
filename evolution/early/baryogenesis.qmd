@@ -550,9 +550,9 @@ $\sim10^9$ ГэВ [Г]{.status} — в противоречии, наприме�
   arXiv:1404.3565.
 - Roussy T. S. et al. An improved bound on the electron's electric
   dipole moment. *Science* **381**, 46 (2023), arXiv:2212.11841.
-- Matchev K. T., Verner S. The electroweak sphaleron revisited: I.
-  Static solutions, energy barrier, and unstable modes. arXiv:2505.05607
-  (2025).
+- Matchev K. T., Verner S. Electroweak sphaleron revisited. I. Static
+  solutions, energy barrier, and unstable modes. *Phys. Rev. D* **112**,
+  113009 (2025), arXiv:2505.05607.
 - Planck Collaboration (Aghanim N. et al.). Planck 2018 results. VI.
   Cosmological parameters. *Astron. Astrophys.* **641**, A6 (2020),
   arXiv:1807.06209.

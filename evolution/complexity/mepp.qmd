@@ -460,7 +460,7 @@ print("Q_min =", sp.factor(Q.subs(I1s, I1_min)), "; d²Q/dI₁² =", sp.diff(Q, 
 - Martyushev L. M., Seleznev V. D. Maximum entropy production principle
   in physics, chemistry and biology. *Phys. Rep.* **426**, 1 (2006).
 - Bruers S. A discussion on maximum entropy production and information
-  theory. arXiv:0705.3226 (2007).
+  theory. *J. Phys. A* **40**, 7441 (2007), arXiv:0705.3226.
 - Goody R. Maximum entropy production in climate theory. *J. Atmos.
   Sci.* **64**, 2735 (2007).
 - Grinstein G., Linsker R. Comments on a derivation and application of

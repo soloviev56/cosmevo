@@ -357,8 +357,10 @@ $K$ почти не влияет на кривую. Данные с началь
 
 - Popper K. *The Logic of Scientific Discovery.* — London: Hutchinson,
   1959 (нем. оригинал: *Logik der Forschung*, 1934).
-- Ellis G. F. R. Issues in the philosophy of cosmology. arXiv:astro-ph/0602280
-  (2006).
+- Ellis G. F. R. Issues in the philosophy of cosmology. In: Butterfield J.,
+  Earman J. (eds.) *Philosophy of Physics* (Handbook of the Philosophy of
+  Science). — Amsterdam: North-Holland, 2007. P. 1183–1285;
+  arXiv:astro-ph/0602280.
 - Ellis G., Silk J. Scientific method: Defend the integrity of physics.
   *Nature* **516**, 321 (2014).
 - Alpher R. A., Herman R. Evolution of the Universe. *Nature* **162**, 774

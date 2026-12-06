@@ -390,8 +390,8 @@ Planck 2018 с БАО и $< 0{,}064$ эВ (95 %) по данным DESI DR2 с
 - Gondolo P., Gelmini G. Cosmic abundances of stable particles:
   improved analysis. *Nucl. Phys. B* **360**, 145 (1991).
 - Горбунов Д. С., Рубаков В. А. *Введение в теорию ранней Вселенной:
-  Теория горячего Большого взрыва.* — М.: URSS, 2008 (2-е изд.: М.:
-  ЛЕНАНД, 2016).
+  Теория горячего Большого взрыва.* — М.: ЛКИ, 2008 (3-е изд., испр. и
+  доп.: М.: URSS, 2016).
 - Steigman G., Dasgupta B., Beacom J. F. Precise relic WIMP abundance
   and its impact on searches for dark matter annihilation. *Phys. Rev. D*
   **86**, 023506 (2012), arXiv:1204.3622.
