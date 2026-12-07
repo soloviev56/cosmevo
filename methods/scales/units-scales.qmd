@@ -121,7 +121,7 @@ T_P = m_P * const.c**2 / const.k_B
 print(f"l_P = {l_P.cgs:.3e}")
 print(f"t_P = {t_P.cgs:.3e}")
 print(f"M_Pl = {m_P.cgs:.3e} = {natural(m_P):.4e}")
-print(f"приведённая M_P = M_Pl/√(8π) = {natural(m_P) / math.sqrt(8 * math.pi):.4e}")
+print(f"приведённая M_Pr = M_Pl/√(8π) = {natural(m_P) / math.sqrt(8 * math.pi):.4e}")
 print(f"T_P = {T_P.to(u.K):.3e}")
 ```
 
