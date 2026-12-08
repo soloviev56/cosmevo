@@ -61,7 +61,7 @@ n_gamma0 = (2 * zeta(3) / math.pi**2
 m_bar = 0.755 * 1.007825 + 0.245 * 4.002603 / 4          # а. е. м. на барион (H + ⁴He)
 eta_B = rho_B0 / (m_bar * const.u.cgs.value) / n_gamma0
 g_s0 = 2 + 7 / 8 * 6 * 4 / 11
-s_over_ngamma = math.pi**4 * g_s0 / (45 * zeta(3))       # s/n_γ = (2π²/45)g_s/(2ζ(3)/π²)
+s_over_ngamma = math.pi**4 * g_s0 / (45 * zeta(3))       # s/n_γ = (2π²/45)g_*s/(2ζ(3)/π²)
 Y_B = eta_B / s_over_ngamma
 print(f"Ω_b h² = {Planck18.Ob0 * Planck18.h**2:.5f};  η_B = n_B/n_γ = {eta_B:.3e}")
 print(f"s/n_γ = {s_over_ngamma:.3f};  Y_B = n_B/s = {Y_B:.2e}")

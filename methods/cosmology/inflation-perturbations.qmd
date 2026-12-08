@@ -439,7 +439,7 @@ $H/(2\pi|\dot\phi|/H) = \mathcal P_\zeta^{1/2} \sim 1$. При больших з
 - Мода Банча–Дэвиса $v_k = e^{-ik\eta}(1 - i/k\eta)/\sqrt{2k}$; вне горизонта
   $\mathcal P_{\delta\phi} = (H/2\pi)^2$; массивное поле — наклон $3 - 2\nu \approx 2m^2/3H^2$.
 - $v = z\zeta$, $z = a\sqrt{2\varepsilon}\Mpr$: $\mathcal P_\zeta = H^2/(8\pi^2\varepsilon\Mpr^2)$; $\mathcal P_t =
-  2H^2/(\pi^2\Mpr^2)$; $n_s - 1 = 2\eta_V - 6\varepsilon_V$; $r = 16\varepsilon = -8n_t$.
+  2H^2/(\pi^2\Mpr^2)$; $n_s - 1 = 2\eta_V - 6\varepsilon_V$; $r = 16\varepsilon_V = -8n_t$.
 - Точное решение уравнений мод: ведущий порядок ошибается на 1–3 % в
   амплитуде; второй порядок — на сотые доли процента.
 - $|\beta_k|^2 \sim 10^{47}$: сжатое, эффективно классическое состояние.
