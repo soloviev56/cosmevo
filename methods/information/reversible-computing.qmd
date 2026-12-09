@@ -302,9 +302,9 @@ for k in (1, 2, 4, 6, 10):
 $r_+/r_- = e^{\varepsilon/kT}$ (детальный баланс). Скорость вычисления
 $v = r_+ - r_-$, а на каждый шаг рассеивается $\varepsilon$. Отсюда
 $$
-\frac{v}{r_+ + r_-} = \tanh\frac{\varepsilon}{2kT}
+\frac{v}{r_+ + r_-} = \operatorname{th}\frac{\varepsilon}{2kT}
 \quad\Rightarrow\quad
-\varepsilon = 2kT\,{\rm artanh}\frac{v}{r_+ + r_-} \approx 2kT\,\frac{v}{r_+ + r_-},
+\varepsilon = 2kT\,\operatorname{arth}\frac{v}{r_+ + r_-} \approx 2kT\,\frac{v}{r_+ + r_-},
 $$
 т. е. рассеяние на шаг пропорционально скорости: так работают
 полимеразы, копирующие ДНК и РНК (пример Беннетта).

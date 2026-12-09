@@ -86,7 +86,7 @@ $$
 |1\rangle|0\rangle|M\rangle \to \sqrt{\tfrac23}\,|11\rangle|{\downarrow}\rangle + \sqrt{\tfrac16}\,(|01\rangle + |10\rangle)|{\uparrow}\rangle .
 $$
 Проверим, что это изометрия, и найдём верность копий
-$F = \langle\psi|\hat\rho_{\text{копии}}|\psi\rangle$ для случайных входов:
+$F = \langle\psi|\hat\rho_{\rm копии}|\psi\rangle$ для случайных входов:
 
 ```{python}
 ket0, ket1 = np.array([1, 0], complex), np.array([0, 1], complex)
@@ -128,7 +128,7 @@ print("вектор Блоха копии при входе |0⟩:", np.round(sh
 ```
 
 Каждая копия — входное состояние, «сжатое» к центру шара Блоха в
-$2/3$ раза: $\hat\rho_{\text{копии}} = \frac23|\psi\rangle\langle\psi| + \frac13\cdot\frac12$,
+$2/3$ раза: $\hat\rho_{\rm копии} = \frac23|\psi\rangle\langle\psi| + \frac13\cdot\frac12$,
 и верность $F = 5/6$ не зависит от входа. Это наилучший возможный
 универсальный клонер $1 \to 2$ (Гизин и Массар, 1997) [У]{.status}.
 

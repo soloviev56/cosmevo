@@ -94,7 +94,7 @@ print("скалярная кривизна:", ricci_scalar(gamma, xs))
 
 Удобна также координата $\chi$ — длина вдоль радиуса: $r = S_\kappa(\chi)$,
 где $S_\kappa(\chi) = \sin(\sqrt\kappa\chi)/\sqrt\kappa$,
-$\chi$ или $\sinh(\sqrt{-\kappa}\chi)/\sqrt{-\kappa}$ при $\kappa$
+$\chi$ или $\operatorname{sh}(\sqrt{-\kappa}\chi)/\sqrt{-\kappa}$ при $\kappa$
 положительном, нулевом и отрицательном. Тогда
 $\dd l^2 = \dd\chi^2 + S_\kappa^2(\chi)\,\dd\Omega^2$:
 
@@ -208,8 +208,8 @@ for tau in (0, 10, 20, 40):
 гребня волны, испущенные с интервалом $\Delta\eta$, приходят с тем же
 $\Delta\eta$. Физические интервалы $\Delta t = a\,\Delta\eta$, откуда
 $$
-1 + z \equiv \frac{\lambda_{\text{набл}}}{\lambda_{\text{исп}}}
-= \frac{\Delta t_{\text{набл}}}{\Delta t_{\text{исп}}} = \frac{a(t_0)}{a(t_{\text{исп}})} = \frac{1}{a} .
+1 + z \equiv \frac{\lambda_{\rm набл}}{\lambda_{\rm исп}}
+= \frac{\Delta t_{\rm набл}}{\Delta t_{\rm исп}} = \frac{a(t_0)}{a(t_{\rm исп})} = \frac{1}{a} .
 $$
 Красное смещение — не доплеровский эффект «разлетающихся в пространстве»
 галактик и не «усталость света», а отношение масштабных факторов в

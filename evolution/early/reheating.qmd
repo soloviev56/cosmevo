@@ -167,7 +167,7 @@ $$
 В зонах неустойчивости решения растут как $e^{\mu z}$, и число частиц
 $n_k \propto e^{2\mu z}$ — это бозе-усиление, невозможное для фермионов.
 Показатель Флоке $\mu$ найдём из матрицы монодромии за период $\pi$:
-если $|\mathrm{tr}\,M| > 2$, то $\mu = \pi^{-1}\ln\bigl(|\mathrm{tr}\,M|/2 + \sqrt{\mathrm{tr}^2M/4 - 1}\bigr)$.
+если $|\mathrm{Tr}\,M| > 2$, то $\mu = \pi^{-1}\ln\bigl(|\mathrm{Tr}\,M|/2 + \sqrt{\mathrm{Tr}^2M/4 - 1}\bigr)$.
 
 ```{python}
 def floquet_mu(A, q, steps=800):

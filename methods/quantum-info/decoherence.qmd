@@ -28,7 +28,7 @@ description: "Квантовые каналы и уравнение Линдбл
 Система $S$ и окружение $E$ вместе эволюционируют унитарно. Если
 вначале они не коррелированы, $\rho_{SE}(0) = \rho_S(0)\otimes\rho_E$,
 то состояние системы
-$\rho_S(t) = {\rm Tr}_E[U\rho_S(0)\otimes\rho_EU^\dagger]$ линейно
+$\rho_S(t) = \mathrm{Tr}_E[U\rho_S(0)\otimes\rho_EU^\dagger]$ линейно
 зависит от $\rho_S(0)$.
 
 ::: {#def-channel}
