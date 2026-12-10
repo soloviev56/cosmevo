@@ -465,7 +465,7 @@ fig.tight_layout()
    конвекции нет, тепло переносит теплопроводность.
 2. $\tau_s = 0{,}94$ (при $H_a = 2$ км было 0,33): чем выше поглотитель,
    тем мягче лучистый градиент.
-3. 92 м/с при 75 % (энтальпийный перепад растёт с 14,5 до
+3. 93 м/с при 75 % (энтальпийный перепад растёт с 14,5 до
    17,1 кДж/кг); при $C_k/C_D = 0{,}7$ — 71 м/с ($V \propto
    \sqrt{C_k/C_D}$).
 4. 0,33 и 0,50; тепло от океана — $12/0{,}5 = 24$ ТВт.
@@ -536,7 +536,7 @@ H4 = 4e3
 tau4 = brentq(lambda t: surface_lapse(t, H4) - gamma_ad, 1e-3, 50)
 assert near(tau4, 0.94, 2)
 # 3
-assert near(potential_intensity(300.0, rh=0.75), 92, 0)
+assert round(potential_intensity(300.0, rh=0.75)) == 93
 assert near(enthalpy_gap(300.0) / 1e3, 14.5, 1) and near(enthalpy_gap(300.0, rh=0.75) / 1e3, 17.1, 1)
 assert near(potential_intensity(300.0, ck_cd=0.7), 71, 0)
 # 4

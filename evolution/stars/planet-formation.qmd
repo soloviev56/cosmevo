@@ -145,7 +145,7 @@ $$
 Q \equiv \frac{c_s\kappa}{\pi G\Sigma} < 1
 $$
 — **критерий Тоомре** (1964) [У]{.status}. В модели минимальной массы
-$Q \propto r^{-1/4}$ и $Q \approx 55$ у Земли, 24 у Нептуна: диск
+$Q \propto r^{-1/4}$ и $Q \approx 56$ у Земли, 24 у Нептуна: диск
 устойчив с большим запасом. Неустойчивость требует диска в 18–24 раза
 массивнее MMSN на десятках астрономических единиц — то есть массы
 диска $\sim0{,}1\,M_\odot$ и больше. Масса сгустка порядка
@@ -618,7 +618,7 @@ def near(x, text_value, digits):
 
 assert near(H_disk(1) / au, 0.03, 2) and near(H_disk(30) / (30 * au), 0.08, 2)
 assert near(M_mmsn / M_sun, 0.013, 3) and near(M_mmsn / M_J, 14, 0) and near(M_solid / M_E, 65, 0)
-assert near(Q_toomre(1), 55, 0) and near(Q_toomre(30), 24, 0) and Q_toomre(0.35) < 75 and Q_toomre(100) > 15
+assert round(Q_toomre(1)) == 56 and near(Q_toomre(30), 24, 0) and Q_toomre(0.35) < 75 and Q_toomre(100) > 15
 assert sp.simplify(k_star - sp.pi * Gs * Sig / c**2) == 0
 assert sp.simplify(omega2_min - (kap**2 - (sp.pi * Gs * Sig / c) ** 2)) == 0
 assert 17 < Q_toomre(100) < 18 and 23 < Q_toomre(30) < 25
