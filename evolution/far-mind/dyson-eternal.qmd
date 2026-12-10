@@ -367,7 +367,9 @@ $5\cdot10^{122}$ бит энтропии (тема «Термодинамика 
 
 ::: {.callout-tip collapse="true"}
 ## Ответы
-1. $Q = P/(kf'\theta^2)$ с $f' = (10\cdot 310~\text{К·с})^{-1}$: $Q = 4{,}7\cdot10^{22}$ бит.
+1. $Q = P/(kf'\theta^2)$, где $f'\theta = 1/(0{,}1~\text{с})$, т. е. $f' = (31~\text{К·с})^{-1}$:
+   $Q = 4{,}7\cdot10^{20}$ бит — примерно в 100 раз меньше $Q_{\rm человек}$: мощность
+   в 10 раз меньше и момент в 10 раз короче ($Q = P\tau/k\theta$).
    Энергия на бит $k\theta = 4{,}3\cdot10^{-21}$ Дж $= 1{,}44\,kT\ln 2$ — по построению
    модели метаболизм идёт на пределе Ландауэра; реальный мозг тратит
    на бит в $10^9$ раз больше (тема «Мозг как физическая система»),
@@ -423,9 +425,9 @@ assert 1 - (t_star / t0)**(-1 / 8) > 0.99999
 assert near(u_max / 1e79, 3, 0) and near(S_dS_bits / 1e122, 5, 0)
 assert E_D[-1] < E_humanity and near(u_L[-1] / 1e79, 3, 0)
 # упражнения
-f_brain = 1 / (10 * 310)
+f_brain = 1 / (0.1 * 310)                                # f'θ = 1/(0,1 с)
 Q_brain = 20e7 / (k * f_brain * 310**2)
-assert near(Q_brain / 1e22, 4.7, 1) and near(k * 310 * 1e-7 * 1e21, 4.3, 1)
+assert near(1 / f_brain, 31, 0) and near(Q_brain / 1e20, 4.7, 1) and near(Q_human / Q_brain, 100, -1) and near(k * 310 * 1e-7 * 1e21, 4.3, 1)
 x_opt = minimize_scalar(lambda x: -x**3 / math.expm1(x), bounds=(1, 5), method="bounded").x
 assert near(x_opt, 2.82, 2) and abs(3 * (1 - math.exp(-x_opt)) - x_opt) < 1e-4
 assert near(1e-10 * eps / k * 1e13, 7.3, 1)
