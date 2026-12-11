@@ -542,8 +542,8 @@ r-процесс: s-путь обрывается на висмуте — зах
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert ame["el"][i_max] == "Ni" and ame["A"][i_max] == 62 and near(ame["BA"][i_max], 8.79, 2)
 assert all(3.5 < S_n(z, n) < 8 for z, n in ((26, 31), (56, 83), (82, 127)))

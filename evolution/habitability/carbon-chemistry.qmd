@@ -363,7 +363,7 @@ fig.tight_layout()
 
 ::: {.callout-tip collapse="true"}
 ## Ответы
-1. $8{,}3\times12{,}0/28{,}1 = 3{,}6$.
+1. $10^{8{,}43 - 7{,}51}\times12{,}01/28{,}09 = 8{,}32\times0{,}428 = 3{,}6$.
 2. $\Delta H = E_{\rm X–X} + E_{\rm O–H} - E_{\rm X–O} - E_{\rm X–H}$:
    для углерода $+77$ кДж/моль (гидролиз невыгоден), для кремния
    $-98$ кДж/моль (выгоден).
@@ -403,8 +403,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(RT300, 2.49, 2) and near(CSi_sun, 8, 0) and near(by_number("C") / by_number("O"), 0.55, 2)
 assert near(1 / CSi_crust, 600, -2)
@@ -429,7 +429,7 @@ assert 3e-10 < tau_eyring(20, 300) < 1e-9 and 1e-6 < tau_eyring(40, 300) < 3e-6
 assert 0.5e7 < math.exp(40 / RT300) < 1e7 and 1e10 < math.exp(60 / RT300) < 3e10
 assert near(300 * bond["Si–Si"] / bond["C–C"], 190, -1)
 # упражнения
-assert near(CSi_sun * A["C"] / A["Si"], 3.6, 1)
+assert near(CSi_sun * A["C"] / A["Si"], 3.6, 1) and round(CSi_sun, 2) == 8.32 and round(A["C"] / A["Si"], 3) == 0.428
 assert near(bond["C–C"] + bond["O–H"] - bond["C–O"] - bond["C–H"], 77, 0)
 assert near(bond["Si–Si"] + bond["O–H"] - bond["Si–O"] - bond["Si–H"], -98, 0)
 assert near(300 * bond["Si–Si"] / bond["C–C"], 189, 0)

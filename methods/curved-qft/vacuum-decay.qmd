@@ -515,8 +515,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 ratio = {e: bounces[e]["B"] / (27 * math.pi**2 * SIGMA**4 / (2 * e**3)) for e in EPS_LIST}
 assert all(abs(b["B"] / b["B_full"] - 1) < 2e-3 for b in bounces.values())      # тождество Деррика

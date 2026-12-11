@@ -360,8 +360,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(eta_star * 1e3, 281, 0) and near(eta_0, 14.17, 2) and near(eta_rest, 5.08, 2)
 assert near(eta_inf, 19.25, 2) and near(eta_0 / eta_inf, 0.736, 3)

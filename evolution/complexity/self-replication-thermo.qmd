@@ -319,7 +319,7 @@ fig.tight_layout()
    $\beta\langle\Delta Q\rangle \ge \ln 2$ — граница Ландауэра; при
    $\pi < 1$ граница сильнее.
 2. Было $\ln(1{,}6\cdot10^9\cdot600~\text{лет}/20~\text{мин}) = 37{,}8$,
-   стало 36,7: на одну связь $2\cdot36{,}7 = 73{,}3$ вместо 75,5 —
+   стало 36,7: на одну связь $2\cdot36{,}67 = 73{,}3$ вместо 75,5 —
    граница почти не меняется (логарифм).
 3. $\tau_{\rm div} \ge 4~\text{года}\cdot e^{-20/2{,}58} = 15$ ч.
 4. $\ln(1440) = 7{,}3\,kT = 19$ кДж/моль.
@@ -357,8 +357,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 rows = [england_terms(t) for t in (0.1, 1.0, 10.0, 100.0)]
 assert all(abs(r[3] - 1) < 1e-10 for r in rows)
@@ -371,7 +371,7 @@ assert near(Q_dna / KCAL * 1e3, 16, 0) and Q_dna > DH_LIG and 2 <= t_div_dna <= 
 # 2
 l20 = math.log(N_PEP * TAU_HYD / TAU_DIV)
 l60 = math.log(N_PEP * TAU_HYD / (3 * TAU_DIV))
-assert near(l20, 37.8, 1) and near(l60, 36.7, 1) and near(2 * l60, 73.3, 1) and near(2 * l20, 75.5, 1)
+assert near(l20, 37.8, 1) and near(l60, 36.7, 1) and near(2 * l60, 73.3, 1) and near(2 * l20, 75.5, 1) and round(l60, 2) == 36.67
 # 3
 RT_kJ = R_GAS * 310 / 1e3
 assert near(RT_kJ, 2.58, 2) and near(4 * YEAR * math.exp(-20 / RT_kJ) / HOUR, 15, 0)

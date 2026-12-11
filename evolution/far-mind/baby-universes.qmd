@@ -386,8 +386,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert sp.simplify(sol_bout - (GM / (kap * R**2) - (chi**2 + kap**2) * R / (2 * kap))) == 0
 assert near(m_cr[0.1], 0.5, 1) and barrier(0.3 * m_cr[1.0], 1.0)[0] > 0 and barrier(1.6 * m_cr[1.0], 1.0)[0] < 0

@@ -478,8 +478,8 @@ print("Q_min =", sp.factor(Q.subs(I1s, I1_min)), "; d²Q/dI₁² =", sp.diff(Q, 
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(I1, 399, 0) and near(I2, 281, 0) and abs((I1 + I2) / 2 - S0 / 4) < 1e-3
 assert near(F_mep, 21, 0) and near(T1_m - T2_m, 20, 0) and near(transport / 1e15, 2.6, 1)

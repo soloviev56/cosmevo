@@ -435,8 +435,8 @@ $10^{13}$–$10^{15}$ событий в секунду [Г]{.status} (оценк
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(LANDAUER * 1e21, 2.87, 2)
 assert 1e-17 <= cmos_switch(0.1, 0.7) and cmos_switch(1.0, 0.7) <= 1e-15

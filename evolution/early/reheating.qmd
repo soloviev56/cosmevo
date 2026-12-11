@@ -378,8 +378,8 @@ $n_s$ вниз на 0,003–0,01, т. е. на величину порядка �
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert sp.simplify(C_sol - sp.Rational(2, 5) * S_s) == 0
 assert abs(slope + 3 / 8) < 0.01 and abs(ratio_mid - 1) < 0.01

@@ -486,8 +486,8 @@ $\sim0{,}5$ ГэВ [Г]{.status}. Поэтому принято говорить
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 y2 = run(**BZ).sol(2 * math.log(M_PL))
 y1 = run(**BZ, loops=1).sol(2 * math.log(M_PL))
@@ -499,7 +499,7 @@ mu_bz, lam_bz = lambda_profile(BZ)
 mu_p, lam_p = lambda_profile(NOW)
 assert near(math.log10(mu_bz[np.argmax(lam_bz < 0)] / 5e9), 0, 0) and 3e9 < mu_bz[np.argmax(lam_bz < 0)] < 7e9
 assert near(mu_p[np.argmax(lam_p < 0)] / 1e10, 2.5, 1) and near(lam_p.min(), -0.012, 3)
-assert near(math.log10(mu_p[np.argmin(lam_p)]), 17, 0)
+assert math.floor(math.log10(mu_p[np.argmin(lam_p)])) == 17   # «~10^17 ГэВ» — порядок
 assert near(lp_now, -740, -1) and near(math.log10(mu_now) - 17, math.log10(5), 0) and 3e17 < mu_now < 7e17
 assert near(log10_tau, 750, -1)
 lp_plus, lp_minus = log10_decay({**NOW, "Mt": NOW["Mt"] + 1})[0], log10_decay({**NOW, "Mt": NOW["Mt"] - 1})[0]

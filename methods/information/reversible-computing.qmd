@@ -513,8 +513,8 @@ for p in (1e-15, 1e-6, 1e-2):
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(landauer_cost(gates["И"], 2), 1.19, 2) and near(entropy_bits([3, 1]), 0.81, 2)
 assert abs(landauer_cost(gates["Исключающее ИЛИ"], 2) - 1) < 1e-12

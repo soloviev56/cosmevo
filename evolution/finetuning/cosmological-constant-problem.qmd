@@ -419,8 +419,8 @@ $10^{12}$, $10^{10}$ и $10^8\,M_\odot$, то есть в 20–400 раз бол
    $p \approx (M^4 - m^2M^2)/(48\pi^2)$, откуда
    $w \approx \frac13(1 - 2m^2/M^2)$.
 5. $\operatorname{erfc}[\Delta_c/(\sqrt2\sigma)] = \frac12$ при
-   $\Delta_c = 0{,}674\,\sigma$: $\rho_\Lambda/\rho_m =
-   \frac{500}{729}(0{,}674\cdot2{,}96)^3 = 5{,}5$.
+   $\Delta_c = 0{,}6745\,\sigma$: $\rho_\Lambda/\rho_m =
+   \frac{500}{729}(0{,}6745\cdot2{,}96)^3 = 5{,}5$.
 :::
 
 ## Литература
@@ -460,8 +460,8 @@ $10^{12}$, $10^{10}$ и $10^8\,M_\odot$, то есть в 20–400 раз бол
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(rho_L * 1e47, 2.6, 1) and near(rho_L**0.25 * 1e12, 2.25, 2)
 assert near(math.log10(rho_L / M_PL**4), -123, 0) and near(M_PL / 1e19, 1.221, 3)
@@ -498,5 +498,5 @@ assert sp.simplify(sp.expand(p_ser) - (M**4 - m**2 * M**2) / (48 * sp.pi**2)) ==
 # 5
 from scipy.special import erfcinv
 nu_half = math.sqrt(2) * erfcinv(0.5)
-assert near(nu_half, 0.674, 3) and near(s12, 2.96, 2) and near(x_max(nu_half * s12), 5.5, 1)
+assert round(nu_half, 4) == 0.6745 and near(nu_half, 0.674, 3) and near(s12, 2.96, 2) and near(x_max(nu_half * s12), 5.5, 1)
 ```

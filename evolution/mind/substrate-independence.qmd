@@ -329,7 +329,9 @@ fig.tight_layout()
 
 ::: {.callout-tip collapse="true"}
 ## Ответы
-1. В $1{,}1\cdot10^{15}/(73\cdot10^9\cdot20) = 763$ раза.
+1. Эмуляция требует $8{,}6\cdot10^{10}\cdot1{,}3\cdot10^4 = 1{,}118\cdot10^{15}$
+   флопс; при 73,3 Гфлопс/Вт — в $1{,}118\cdot10^{15}/(73{,}3\cdot10^9\cdot20)
+   = 763$ раза.
 2. $\lambda/\ln 2 = 0{,}13$ бит за $\tau$, то есть 13 бит/с.
 3. $\lambda^{-1}\ln(0{,}1/\varepsilon_{64}) = 383\,\tau$ — всего в 2,5 раза
    дольше: требуемая точность растёт экспоненциально со временем
@@ -380,8 +382,8 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 power = {m: N_NEURONS * f * 1e3 / (GFLOPS_PER_W * 1e9) for m, f in FLOP_PER_MS.items()}
 assert near(power["интегрировать-и-сработать"] / 1e3, 6, 0) and near(power["Ходжкин–Хаксли"] / 1e6, 1.4, 1)
@@ -391,7 +393,7 @@ assert near(t_div, 166, 0) and near(math.log(0.1 / eps32) / lam, 155, 0) and 150
 assert near(t_div * 0.01, 2, 0)
 assert same and len(gates) == N_NODES * T_STEPS
 # упражнения
-assert near(N_NEURONS * 13e3 / (GFLOPS_PER_W * 1e9) / P_BRAIN, 763, 0) and near(N_NEURONS * 13e3 / 1e15, 1.1, 1)
+assert near(N_NEURONS * 13e3 / (GFLOPS_PER_W * 1e9) / P_BRAIN, 763, 0) and near(N_NEURONS * 13e3 / 1e15, 1.1, 1) and round(N_NEURONS * 13e3 / 1e15, 3) == 1.118 and round(GFLOPS_PER_W, 1) == 73.3
 assert near(lam / math.log(2) * 100, 13, 0)
 eps64 = float(np.finfo(np.float64).eps)
 assert near(eps64 * 1e16, 2.2, 1) and near(math.log(0.1 / eps64) / lam, 383, 0)

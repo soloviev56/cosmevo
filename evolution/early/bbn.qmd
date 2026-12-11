@@ -436,8 +436,8 @@ $\sim1\sigma$ [У]{.status} (на 2025 г.). Обсуждавшееся в 2010-
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert len(SPECIES) == 9 and len(net.rates) == 70
 assert near(eta_planck * 1e10, 6.14, 2) and near(m_bar, 1.0061, 4)

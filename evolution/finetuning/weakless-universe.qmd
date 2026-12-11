@@ -712,8 +712,8 @@ $f_{\mathcal P}$».
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 Tf1, Tf01 = T_freeze(1), T_freeze(0.1)
 assert near(Tf1, 0.66, 2) and near(Tf01, 3.3, 1) and near(math.exp(-Q_NP / Tf01), 0.68, 2)

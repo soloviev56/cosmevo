@@ -412,8 +412,8 @@ print(f"h(10⁻³) = {h2(1e-3):.4f} бит; отношение {0.5 / h2(1e-3):.
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert abs(res["S_anc"] - H_s) < 1e-9 and abs(res["S_total"] - res["S_noisy"]) < 1e-9
 assert near(res["S_noisy"], 0.823, 3) and near(res["S_anc"], 0.817, 3) and near(res["S_data"], 0.008, 3)
@@ -427,7 +427,7 @@ for d in (3, 5, 7):
 assert near(h2(1e-3), 0.011, 3) and near(0.5 / h2(1e-3), 44, 0)
 assert near(math.log10(P_google), -17, 0)
 assert near(math.log10(landauer_power(compressed)), -15, 0) and near(math.log10(landauer_power(naive)), -13, 0)
-assert near(math.log10(landauer_power(compressed) * carnot), -11, 0)
+assert math.floor(math.log10(landauer_power(compressed) * carnot)) == -11   # «~10^-11 Вт» — порядок
 assert near(math.log10(landauer_power(naive) * carnot), -9, 0)
 # упражнения
 q = 0.01

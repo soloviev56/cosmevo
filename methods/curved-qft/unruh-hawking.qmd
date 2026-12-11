@@ -490,8 +490,8 @@ print(f"чёрная дыра в равновесии с горизонтом д
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 for rho_, (b2, norm) in bog.items():
     assert abs(b2 / bogolyubov_exact(w_in, w_out, rho_) - 1) < 1e-6 and abs(norm - 1) < 1e-6

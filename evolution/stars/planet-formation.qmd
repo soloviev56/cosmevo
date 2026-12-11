@@ -518,7 +518,7 @@ for feh in (-0.5, 0.0, 0.3, 0.5):
 1. $\Sigma_{\rm g} = 1700\cdot9{,}5^{-3/2} = 58$ г/см², $T = 91$ К,
    $H/r = 0{,}059$, $Q = 32$ — устойчив.
 2. $r_{\rm snow} \propto T_0^2 \propto L_\star^{1/2}$:
-   $2{,}7\cdot\sqrt{0{,}1} = 0{,}86$ а. е. При 150 К у Солнца:
+   $2{,}71\cdot\sqrt{0{,}1} = 0{,}86$ а. е. При 150 К у Солнца:
    $(280/150)^2 = 3{,}5$ а. е.
 3. Длина пробега 1,4 см больше радиуса — режим Эпштейна:
    $\mathrm{St} = 9{,}2\cdot10^{-5}$; $u_r \approx 2\eta v_K\mathrm{St} =
@@ -613,8 +613,8 @@ for feh in (-0.5, 0.0, 0.3, 0.5):
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert near(H_disk(1) / au, 0.03, 2) and near(H_disk(30) / (30 * au), 0.08, 2)
 assert near(M_mmsn / M_sun, 0.013, 3) and near(M_mmsn / M_J, 14, 0) and near(M_solid / M_E, 65, 0)
@@ -642,7 +642,7 @@ assert near(t_grow_geom(M_iso(30, 3), 30, 3) / T_DISK, 3e5, -5) and near(F_max(M
 assert near(100 * p_giant(0), 3.0, 1)
 # упражнения
 assert near(Sigma_gas(9.5), 58, 0) and near(T_disk(9.5), 91, 0) and near(H_disk(9.5) / (9.5 * au), 0.059, 3) and near(Q_toomre(9.5), 32, 0)
-assert near(R_SNOW * 0.1**0.5, 0.86, 2) and near((280 / 150) ** 2, 3.5, 1)
+assert round(R_SNOW, 2) == 2.71 and near(R_SNOW * 0.1**0.5, 0.86, 2) and near((280 / 150) ** 2, 3.5, 1)
 assert 0.1 < 9 * mfp(1) / 4 and near(mfp(1), 1.4, 1)
 assert near(stokes(0.1, 1) * 1e5, 9.2, 1) and near(v_drift(0.1, 1), 1.0, 1) and near(au / v_drift(0.1, 1) / yr / 1e5, 4.8, 1)
 assert near(0.8**1.5, 0.72, 2) and near(2**-0.5, 0.71, 2)

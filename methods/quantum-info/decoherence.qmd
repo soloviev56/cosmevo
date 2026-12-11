@@ -439,8 +439,8 @@ for label, n_ in (("воздух, 1 атм", n_air), ("сверхвысокий 
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert sp.simplify(drho.trace()) == 0 and sp.simplify(drho - drho.H) == sp.zeros(2, 2)
 for t in (1.0, 3.0):

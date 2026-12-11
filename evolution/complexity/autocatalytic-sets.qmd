@@ -439,8 +439,8 @@ $d < 1/4$. Тогда у системы два устойчивых режима
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(xv, text_value, digits):
-    """Число в тексте text_value — это xv, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(xv - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это xv, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(xv - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert sp.simplify(X_count - (2**(n + 1) - 2)) == 0
 assert sp.simplify(R_count - ((n - 2) * 2**(n + 1) + 4)) == 0

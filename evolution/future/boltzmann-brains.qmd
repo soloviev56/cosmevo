@@ -319,13 +319,13 @@ fig.tight_layout()
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert abs(freq[0] / pi[0] - 1) < 0.3 and abs(t_return / 2**N_BALLS - 1) < 0.3
 assert near(math.log10(2**100), 30, 0)
 assert near(T_dS * 1e30, 2.2, 1) and near(S_dS / 1e122, 3.3, 1)
-assert near(delta_S(1.4) / 1e69, 4, 0) and near(math.log10(S_dS), 122, 0)
+assert near(delta_S(1.4) / 1e69, 4, 0) and math.floor(math.log10(S_dS)) == 122
 assert delta_S(1.4) > 1e3 * S_brain_info
 assert near(inv_gamma, 5.8, 1) and near(inv_gamma, 6, 0)
 assert near(ln_tau_sm, 320, -1)

@@ -480,8 +480,8 @@ $A \approx 11$, хотя индексы высоки. «Кристалл» со�
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
 def near(x, text_value, digits):
-    """Число в тексте text_value — это x, округлённое до digits знаков (с запасом 20 %)."""
-    return abs(x - text_value) <= 0.6 * 10.0**-digits
+    """Число в тексте text_value — это x, округлённое до digits знаков (половина единицы последнего разряда)."""
+    return abs(x - text_value) <= 0.5 * 10.0**-digits * (1 + 1e-9)
 
 assert [assembly_index(x) for x in examples] == [2, 3, 4, 4, 7, 7]
 assert assembly == chain and chain[14] == 5 and binary[14] == 6 and chain[29 - 1] == 7
