@@ -493,6 +493,9 @@ $H/(2\pi|\dot\phi|/H) = \mathcal P_\zeta^{1/2} \sim 1$. При больших з
   universe. *Phys. Rev. D* **28**, 679 (1983).
 - Sasaki M. Large scale quantum fluctuations in the inflationary
   universe. *Prog. Theor. Phys.* **76**, 1036 (1986).
+- Муханов В. Ф. Квантовая теория калибровочно-инвариантных
+  космологических возмущений. *ЖЭТФ* **94** (7), 1 (1988)
+  [*Sov. Phys. JETP* **67**, 1297 (1988)].
 - Mukhanov V. F., Feldman H. A., Brandenberger R. H. Theory of
   cosmological perturbations. *Phys. Rep.* **215**, 203 (1992).
 - Stewart E. D., Lyth D. H. A more accurate analytic calculation of
