@@ -231,7 +231,15 @@ print(f"σ_N(Xe) = {sigma_N:.1e} см²;  темп ≈ {rate:.1f} событий
 $\sigma_p > 2{,}2\cdot10^{-48}$ см² при 40 ГэВ (90 % CL) [У]{.status};
 вместе с отсутствием новых частиц на БАК это сильно сузило область
 простейших WIMP, но не закрыло гипотезу [Г]{.status}. Следующий
-рубеж — фон когерентного рассеяния солнечных и атмосферных нейтрино.
+рубеж — фон когерентного рассеяния солнечных и атмосферных нейтрино на
+ядрах: для нейтрино от распада ⁸B в Солнце спектр отдачи почти такой же,
+как у частицы тёмной материи массой около 5,5 ГэВ. В данных LZ с
+экспозицией 5,7 т·год это рассеяние уже видно со значимостью 4,5σ
+(LZ, 2026; по данным на 2026 г.) [У]{.status}. В поиске с расширенным
+окном энергий отдачи (до 270 кэВ, 2,84 т·год) LZ отметил одно событие
+с энергией около 250 кэВ, расходящееся с моделью фона на уровне 2,6σ
+с учётом множественных проверок (LZ, 2026); коллаборация не заявляет
+об обнаружении тёмной материи [У]{.status} (как статус результата).
 
 ### Лёгкие скалярные поля и механизм разориентации
 
@@ -412,6 +420,13 @@ fig.tight_layout()
 - LZ Collaboration (Aalbers J. et al.). Dark matter search results from
   4.2 tonne-years of exposure of the LUX-ZEPLIN (LZ) experiment.
   *Phys. Rev. Lett.* **135**, 011802 (2025), arXiv:2410.17036.
+- LZ Collaboration (Akerib D. S. et al.). Searches for light dark matter
+  and evidence of coherent elastic neutrino-nucleus scattering of solar
+  neutrinos with the LUX-ZEPLIN (LZ) experiment. *Phys. Rev. Lett.*
+  **137**, 091806 (2026), arXiv:2512.08065.
+- LZ Collaboration (Akerib D. S. et al.). Search for dark matter particle
+  interactions in an extended nuclear recoil energy window with the
+  LUX-ZEPLIN (LZ) experiment (2026), arXiv:2609.02823.
 - Bertone G., Hooper D. History of dark matter. *Rev. Mod. Phys.*
   **90**, 045002 (2018), arXiv:1605.04909.
 
@@ -456,4 +471,11 @@ assert round(rate3) == 1 and round(5 * rate3) == 5
 # 5
 v5 = ((const.G * 1e11 * u.M_sun * a0)**0.25).to(u.km / u.s).value
 assert near(v5, 200, -1) and round(v_mond.value) == 176 and near((10 / 6)**0.25, 1.14, 2)
+# Нейтринный фон: максимальная отдача ядра Xe от нейтрино ⁸B (E_ν до ≈ 15 МэВ)
+# сравнима с отдачей от частицы 5,5 ГэВ при v ≤ v_esc + v_⊕ ≈ 780 км/с — обе ≈ 3 кэВ
+m_Xe = 131.29 * 0.9315                                       # ГэВ
+ER_nu = 2 * 0.015**2 / m_Xe * 1e6                            # кэВ (E_ν ≪ m_N)
+mu55 = 5.5 * m_Xe / (5.5 + m_Xe)
+ER_dm = 2 * mu55**2 * (780 / 2.998e5)**2 / m_Xe * 1e6        # кэВ
+assert 3 < ER_nu < 4.5 and 2.5 < ER_dm < 4.5 and 0.7 < ER_dm / ER_nu < 1.3
 ```
