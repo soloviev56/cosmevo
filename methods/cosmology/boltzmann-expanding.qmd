@@ -315,7 +315,14 @@ for sum_m in (0.06, 0.064, 0.12):
 Осцилляции нейтрино требуют $\sum m_\nu \ge 0{,}06$ эВ [У]{.status},
 а космология ограничивает сумму сверху: $< 0{,}12$ эВ по данным
 Planck 2018 с БАО и $< 0{,}064$ эВ (95 %) по данным DESI DR2 с
-реликтовым излучением в модели ΛCDM (на 2025 г.). Значит, нейтрино —
+реликтовым излучением в модели ΛCDM (на 2025 г.; более поздние
+комбинации данных до конца 2026 г. дают границы того же порядка).
+При наименьшей массе, равной нулю, разности квадратов масс из
+осцилляций (Эстебан и соавторы, 2020) дают минимальную сумму
+$\approx 0{,}059$ эВ при нормальном порядке масс и $\approx 0{,}099$ эВ
+при обратном: граница DESI уже ниже второго значения, так что в ΛCDM
+космология начинает различать порядок масс [Г]{.status} — вывод зависит
+от модели (например, от эволюции тёмной энергии). Значит, нейтрино —
 доли процента тёмной материи, а горячая тёмная материя как основная
 компонента исключена [У]{.status}.
 
@@ -404,11 +411,20 @@ Planck 2018 с БАО и $< 0{,}064$ эВ (95 %) по данным DESI DR2 с
 - DESI Collaboration (Abdul-Karim M. et al.). DESI DR2 Results II:
   Measurements of baryon acoustic oscillations and cosmological
   constraints. *Phys. Rev. D* **112**, 083515 (2025), arXiv:2503.14738.
+- Esteban I., Gonzalez-Garcia M. C., Maltoni M., Schwetz T., Zhou A.
+  The fate of hints: updated global analysis of three-flavor neutrino
+  oscillations. *J. High Energy Phys.* **09**, 178 (2020),
+  arXiv:2007.14792.
 
 ```{python}
 #| echo: false
 #| output: false
 # Проверка чисел текста и ответов (не показывается на странице)
+# минимальные суммы масс нейтрино (NuFIT 5.0, Эстебан и соавторы, 2020)
+dm21, dm31_no, dm32_io = 7.42e-5, 2.517e-3, 2.498e-3      # эВ²
+sum_no = math.sqrt(dm21) + math.sqrt(dm31_no)
+sum_io = math.sqrt(dm32_io) + math.sqrt(dm32_io - dm21)
+assert round(sum_no, 3) == 0.059 and round(sum_io, 3) == 0.099 and sum_io > 0.064
 assert round(45 / (2 * math.pi**4) * math.sqrt(math.pi / 8), 3) == 0.145
 lam100 = freeze_out(100.0, 2.2e-26)[2]
 assert 1e12 < lam100 < 1e13
