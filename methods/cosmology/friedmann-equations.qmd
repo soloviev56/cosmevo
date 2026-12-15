@@ -288,8 +288,17 @@ print(f"a = 1 при t = {t_today:.3f} млрд лет (численное ре�
   наблюдательные основания»). Другая, независимая калибровка лестницы расстояний по вершине ветви красных
   гигантов, в том числе с данными JWST (Фридман и соавторы, 2025), даёт
   $70{,}4 \pm 1{,}9$ км·с⁻¹·Мпк⁻¹ — между двумя значениями и в пределах
-  $1{,}5\sigma$ от каждого. Реальна ли напряжённость, по данным на 2025 г.
-  остаётся предметом спора [Г]{.status}.
+  $1{,}5\sigma$ от каждого. По данным на 2026 г. консенсус-отчёт сети локальных расстояний
+  (Local Distance Network; Казертано и соавторы, 2026) — совместная
+  обработка с учётом ковариаций параллаксов, затменных двойных, мазеров,
+  цефеид, вершины ветви красных гигантов, сверхновых и других
+  индикаторов — даёт $H_0 = 73{,}50 \pm 0{,}81$ км·с⁻¹·Мпк⁻¹; исключение
+  цефеид или вершины ветви красных гигантов почти не меняет центрального
+  значения. От значения ранней Вселенной в ΛCDM ($67{,}24 \pm 0{,}35$
+  по Planck, ACT и SPT) это отличается на $7{,}1\sigma$. Авторы
+  считают неучтённую ошибку локальных измерений маловероятным
+  объяснением [Г]{.status}; причина напряжённости — систематика или
+  физика за пределами ΛCDM — остаётся открытым вопросом [Г]{.status}.
 
 ## Итоги
 
@@ -366,6 +375,10 @@ print(f"a = 1 при t = {t_today:.3f} млрд лет (численное ре�
   Chicago-Carnegie Hubble Program (CCHP): Measurement of the Hubble
   constant using the Hubble and James Webb Space Telescopes.
   *Astrophys. J.* **985**, 203 (2025), arXiv:2408.06153.
+- Casertano S., Anand G., Anderson R. I. et al. (H0DN Collaboration).
+  The Local Distance Network: a community consensus report on the
+  measurement of the Hubble constant at ∼1% precision. *Astron.
+  Astrophys.* **708**, A166 (2026), arXiv:2510.23823.
 - DESI Collaboration. DESI DR2 results II: measurements of baryon acoustic
   oscillations and cosmological constraints. *Phys. Rev. D* **112**,
   083515 (2025), arXiv:2503.14738.
@@ -374,6 +387,8 @@ print(f"a = 1 при t = {t_today:.3f} млрд лет (численное ре�
 #| echo: false
 #| output: false
 # Проверка формул и ответов (не показывается на странице)
+# Local Distance Network (Казертано и соавторы, 2026) против ранней Вселенной
+assert round((73.50 - 67.24) / math.hypot(0.81, 0.35), 1) == 7.1
 close = lambda x, y, rel=1e-2: math.isclose(x, y, rel_tol=rel)
 
 # уравнения Фридмана и непрерывности

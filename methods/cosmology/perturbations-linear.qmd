@@ -373,9 +373,14 @@ $k_{\rm eq} = a_{\rm eq}H_{\rm eq} \approx 0{,}015\,h$/Мпк (обратный
   количественно подтверждены: спектр мощности галактик, барионные
   акустические осцилляции, рост $f\sigma_8$ [У]{.status}. Небольшая
   напряжённость в величине $S_8 = \sigma_8\sqrt{\Omega_m/0{,}3}$ между
-  реликтовым излучением и слабым линзированием (на 2025 г. на уровне
-  $\lesssim 2$–$3\sigma$ и ослабевшая в новых данных) — предмет
-  обсуждения [Г]{.status}.
+  реликтовым излучением и слабым линзированием — предмет обсуждения
+  [Г]{.status}. По данным на 2026 г. обзоры расходятся: итоговый анализ
+  KiDS (Райт и соавторы, 2025) даёт $S_8 = 0{,}81^{+0{,}016}_{-0{,}021}$ в
+  согласии с Planck ($0{,}73\sigma$), а шестилетний анализ DES по
+  линзированию и кластеризации галактик (DES Collaboration, 2026) —
+  $S_8 = 0{,}789 \pm 0{,}012$, на $2{,}6\sigma$ ниже реликтового значения
+  (Planck, ACT, SPT); расхождение такого уровня ещё не свидетельство
+  против ΛCDM.
 - Линейная теория перестаёт работать при $\delta \sim 1$; дальше —
   сферическая модель коллапса и численное моделирование (тема
   «Образование крупномасштабной структуры»).
@@ -455,6 +460,12 @@ $k_{\rm eq} = a_{\rm eq}H_{\rm eq} \approx 0{,}015\,h$/Мпк (обратный
 - Planck Collaboration. Planck 2018 results. VI. Cosmological
   parameters. *Astron. Astrophys.* **641**, A6 (2020),
   arXiv:1807.06209.
+- Wright A. H. et al. KiDS-Legacy: cosmological constraints from cosmic
+  shear with the complete Kilo-Degree Survey. *Astron. Astrophys.*
+  **703**, A158 (2025), arXiv:2503.19441.
+- DES Collaboration (Abbott T. M. C. et al.). Dark Energy Survey Year 6
+  results: cosmological constraints from galaxy clustering and weak
+  lensing. arXiv:2601.14559 (2026).
 - Peebles P. J. E. *The Large-Scale Structure of the Universe.* —
   Princeton: Princeton University Press, 1980.
 - Горбунов Д. С., Рубаков В. А. *Введение в теорию ранней Вселенной.
